@@ -1,0 +1,14 @@
+#!/bin/sh
+set -euo pipefail
+cd "$(dirname "$0")" || exit
+if [[ -d ../Frosty-Lib/out ]]; then
+    rm -rf libs/frosty-lib
+    mkdir -p libs/frosty-lib
+    cp -rf ../Frosty-Lib/out/* libs/frosty-lib/
+fi
+if [[ -n "${1:-}" ]]; then
+    ver="$1"
+else
+    ver=$(sed -nE 's/.*stonecutter\.active[ (]+["'\'']([^"'\'']+)["'\''].*/\1/p' stonecutter.gradle)
+fi
+./gradlew ":${ver}:runClient" --args="--width 3840 --height 2110 --username=CustomDebug"

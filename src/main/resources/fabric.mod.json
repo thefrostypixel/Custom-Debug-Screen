@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "custom-debug-screen",
+    "version": "${version}",
+	"name": "Custom Debug Screen (F3)",
+	"description": "Customize the appearance and content of the debug screen (F3 overlay).",
+	"authors": ["thefrostypixel"],
+	"contact": {
+		"homepage": "https://modrinth.com/mod/custom-debug-screen",
+        "sources": "https://github.com/thefrostypixel/Custom-Debug-Screen",
+        "issues": "https://github.com/thefrostypixel/Custom-Debug-Screen/issues?q=is%3Aissue"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/custom-debug-screen/icon.png",
+	"environment": "client",
+	"entrypoints": {
+        "main": ["customDebugScreen.Main"],
+        "modmenu": ["customDebugScreen.Main"]
+	},
+    "mixins": [
+        "customDebugScreen.mixins.json"
+    ],
+    "accessWidener": "customDebugScreen.accessWidener",
+	"depends": {
+        "minecraft": "${minecraft.range}",
+        "fabricloader": "${fabricLoader.range}",
+        "fabric-api": "${fabricApi.range}",
+        "frosty-lib": "${frostyLib.range}"
+	}
+}

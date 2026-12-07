@@ -1,0 +1,6 @@
+Skin: Steve
+Seed: 8799023586023852218
+FOV: 70
+/tp @s 5.541 77 41.593 -106.74 -1.02
+/tick freeze
+/time set 9413

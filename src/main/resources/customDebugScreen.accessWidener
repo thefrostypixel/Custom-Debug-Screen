@@ -1,0 +1,25 @@
+classTweaker v1 official
+
+accessible class com/mojang/blaze3d/audio/Library$ChannelPool
+accessible class net/minecraft/client/gui/components/debug/DebugEntryMemory$AllocationRateCalculator
+accessible class net/minecraft/client/multiplayer/ClientChunkCache$Storage
+accessible field com/mojang/blaze3d/audio/Library staticChannels Lcom/mojang/blaze3d/audio/Library$ChannelPool;
+accessible field com/mojang/blaze3d/audio/Library streamingChannels Lcom/mojang/blaze3d/audio/Library$ChannelPool;
+accessible field net/minecraft/client/multiplayer/ClientChunkCache storage Lnet/minecraft/client/multiplayer/ClientChunkCache$Storage;
+accessible field net/minecraft/client/multiplayer/ClientChunkCache$Storage chunks Ljava/util/concurrent/atomic/AtomicReferenceArray;
+accessible field net/minecraft/client/multiplayer/ClientLevel entityStorage Lnet/minecraft/world/level/entity/TransientEntitySectionManager;
+accessible field net/minecraft/client/particle/ParticleEngine particles Ljava/util/Map;
+#? if <26.4-* {
+#accessible field net/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection lastCompileTask Lnet/minecraft/client/renderer/chunk/SectionRenderDispatcher$RenderSection$CompileTask;
+#accessible field net/minecraft/client/renderer/extract/LevelExtractor levelRenderState Lnet/minecraft/client/renderer/state/level/LevelRenderState;
+#?}
+accessible field net/minecraft/client/renderer/ViewArea sections Lnet/minecraft/client/RotatingSectionStorage;
+accessible field net/minecraft/client/sounds/SoundEngine library Lcom/mojang/blaze3d/audio/Library;
+accessible field net/minecraft/client/sounds/SoundManager soundEngine Lnet/minecraft/client/sounds/SoundEngine;
+accessible field net/minecraft/server/level/ServerLevel entityManager Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;
+accessible field net/minecraft/world/level/entity/TransientEntitySectionManager sectionStorage Lnet/minecraft/world/level/entity/EntitySectionStorage;
+accessible field net/minecraft/world/level/entity/TransientEntitySectionManager tickingChunks Lit/unimi/dsi/fastutil/longs/LongSet;
+accessible method com/mojang/blaze3d/audio/Library$ChannelPool getMaxCount ()I
+accessible method com/mojang/blaze3d/audio/Library$ChannelPool getUsedCount ()I
+accessible method net/minecraft/client/gui/components/debug/DebugEntryMemory$AllocationRateCalculator <init> ()V
+accessible method net/minecraft/client/gui/components/debug/DebugEntryMemory$AllocationRateCalculator bytesAllocatedPerSecond (J)J

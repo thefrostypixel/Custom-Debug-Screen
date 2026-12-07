@@ -1,0 +1,746 @@
+{
+    "customDebugScreen": "Custom Debug Screen",
+
+
+
+    "customDebugScreen.appearance": "Appearance",
+
+    "customDebugScreen.alignment": "Alignment",
+    "customDebugScreen.alignment.description": "The alignment of the debug facts.\n- Grouped: All facts in a group are vertically aligned by their values.\n- Individual: Each fact is placed at the edge of the screen.",
+    "customDebugScreen.alignment.grouped": "Grouped",
+    "customDebugScreen.alignment.individual": "Individual",
+
+    "customDebugScreen.groupedBackgrounds": "Backgrounds",
+    "customDebugScreen.groupedBackgrounds.description": "Backgrounds behind groups.\n- Grouped: Each group has a background.\n- None: There are no backgrounds.",
+    "customDebugScreen.groupedBackgrounds.grouped": "Grouped",
+    "customDebugScreen.groupedBackgrounds.none": "None",
+
+    "customDebugScreen.individualBackgrounds": "Backgrounds",
+    "customDebugScreen.individualBackgrounds.description": "Backgrounds behind facts.\n- Grouped: Each group has a background.\n- Individual: Each line has a background.\n- None: There are no backgrounds.",
+    "customDebugScreen.individualBackgrounds.grouped": "Grouped",
+    "customDebugScreen.individualBackgrounds.individual": "Individual",
+    "customDebugScreen.individualBackgrounds.none": "None",
+
+    "customDebugScreen.redistribution": "Redistribution",
+    "customDebugScreen.redistribution.description": "When to redistribute groups.\n- Balance: Redistribute groups to keep both sides about the same height.\n- When overflowing: Redistribute groups when they flow off the screen.\n- Never: Never redistribute groups.",
+    "customDebugScreen.redistribution.balance": "Balance",
+    "customDebugScreen.redistribution.whenOverflowing": "When overflowing",
+    "customDebugScreen.redistribution.never": "Never",
+
+    "customDebugScreen.titles": "Titles",
+    "customDebugScreen.titles.description": "Display titles above groups.",
+
+    "customDebugScreen.coloredLines": "Colored lines",
+    "customDebugScreen.coloredLines.description": "Display colored lines next to groups.",
+
+    "customDebugScreen.coloredBooleans": "Colored booleans",
+    "customDebugScreen.coloredBooleans.description": "Color true green and false red or both white.",
+
+    "customDebugScreen.scale": "Scale",
+    "customDebugScreen.scale.description": "Scale of the debug screen.",
+    "customDebugScreen.scale.unchanged": "Unchanged",
+
+
+
+    "customDebugScreen.entries": "Entries",
+
+    "customDebugScreen.side.left": "Left",
+    "customDebugScreen.side.right": "Right",
+
+    "customDebugScreen.group.untitled" : "Untitled",
+    "customDebugScreen.group.pin" : "Pin",
+    "customDebugScreen.group.unpin" : "Unpin",
+    "customDebugScreen.group.add": "+ Group",
+    "customDebugScreen.group.add.template": "+ Template",
+
+    "customDebugScreen.group.title": "Title",
+    "customDebugScreen.group.color": "Color",
+
+    "customDebugScreen.entry": "Entry",
+
+    "customDebugScreen.entry.add": "+ Entry",
+
+    "customDebugScreen.entry.plain": "Plain",
+    "customDebugScreen.entry.plain.text": "Text",
+
+    "customDebugScreen.entry.named": "Named",
+    "customDebugScreen.entry.named.name": "Name",
+    "customDebugScreen.entry.named.value": "Value",
+
+    "customDebugScreen.entry.generator": "Generator",
+    "customDebugScreen.entry.generator.chunkGen": "Chunk generation",
+    "customDebugScreen.entry.generator.targetBlockState": "Looked at block's state",
+    "customDebugScreen.entry.generator.targetFluidState": "Looked at fluid's state",
+
+    "customDebugScreen.entry.renderer": "Renderer",
+    "customDebugScreen.entry.renderer.chunkLoadStatus": "Chunk loading status",
+    "customDebugScreen.entry.renderer.chunkRendering": "Rendered chunks",
+    "customDebugScreen.entry.renderer.lightmap": "Lightmap",
+
+
+
+    "customDebugScreen.visualizers": "Visualizers",
+
+    "customDebugScreen.visualizer.fps": "FPS",
+    "customDebugScreen.visualizer.network": "Notwork",
+    "customDebugScreen.visualizer.profiler": "Profiler pie chart",
+    "customDebugScreen.visualizer.advancedTooltips": "Advanced tooltips",
+    "customDebugScreen.visualizer.3DCrosshair": "3D crosshair",
+    "customDebugScreen.visualizer.hitboxes": "Hitboxes",
+    "customDebugScreen.visualizer.chunkBorders": "Chunk borders",
+    "customDebugScreen.visualizer.chunkSectionOctree": "Chunk section octree",
+    "customDebugScreen.visualizer.chunkSectionPaths": "Chunk section paths",
+    "customDebugScreen.visualizer.chunkSectionVisibility": "Chunk section visibility",
+    "customDebugScreen.visualizer.blockLightLevels": "Block light level",
+    "customDebugScreen.visualizer.serverChunks": "Server chunks",
+    "customDebugScreen.visualizer.collisionBoxes": "Collision boxes",
+    "customDebugScreen.visualizer.entitySupportingBlocks": "Entity supporting blocks",
+    "customDebugScreen.visualizer.heightmap": "Heightmap",
+    "customDebugScreen.visualizer.skyLightLevels": "Sky light levels",
+    "customDebugScreen.visualizer.skyLightSections": "Sky light sections",
+    "customDebugScreen.visualizer.solidFaces": "Solid faces",
+    "customDebugScreen.visualizer.waterLevels": "Water levels",
+
+
+
+    "customDebugScreen.templates.addTemplate": "Add template",
+    "customDebugScreen.templates.add": "Add",
+
+
+    "customDebugScreen.template.summary": "Summary",
+    "customDebugScreen.template.summary.description": "Version, FPS, and TPS",
+
+    "customDebugScreen.template.impactors": "Impactors",
+    "customDebugScreen.template.impactors.description": "Entities and particles",
+
+    "customDebugScreen.template.position": "Position",
+    "customDebugScreen.template.position.description": "Coordinates, facing direction, speed, biome, and dimension",
+
+    "customDebugScreen.template.world": "World",
+    "customDebugScreen.template.world.description": "Day, time, and light",
+
+    "customDebugScreen.template.help": "Help",
+    "customDebugScreen.template.help.description": "Debug keybinds and visualizer visibilities",
+
+    "customDebugScreen.template.lookingAtBlock": "Looking at block",
+    "customDebugScreen.template.lookingAtBlock.description": "Coordinates, type, and state",
+
+    "customDebugScreen.template.lookingAtBlockWithTags": "Looking at block (with tags)",
+    "customDebugScreen.template.lookingAtBlockWithTags.description": "Coordinates, type, state, and tags",
+
+    "customDebugScreen.template.lookingAtFluid": "Looking at fluid",
+    "customDebugScreen.template.lookingAtFluid.description": "Coordinates, type, and state",
+
+    "customDebugScreen.template.lookingAtFluidWithTags": "Looking at fluid (with tags)",
+    "customDebugScreen.template.lookingAtFluidWithTags.description": "Coordinates, type, state, and tags",
+
+    "customDebugScreen.template.lookingAtEntity": "Looking at entity",
+    "customDebugScreen.template.lookingAtEntity.description": "Coordinates and type",
+
+    "customDebugScreen.template.lookingAtEntityWithTags": "Looking at entity (with tags)",
+    "customDebugScreen.template.lookingAtEntityWithTags.description": "Coordinates, state, and tags",
+
+
+    "customDebugScreen.template.vanillaFPS": "Vanilla FPS",
+    "customDebugScreen.template.vanillaFPS.description": "FPS",
+
+    "customDebugScreen.template.vanillaPosition": "Vanilla position",
+    "customDebugScreen.template.vanillaPosition.description": "Biome, coordinates, chunk, facing, dimension, and speed",
+
+    "customDebugScreen.template.vanillaVersion": "Vanilla version",
+    "customDebugScreen.template.vanillaVersion.description": "Version, loader",
+
+    "customDebugScreen.template.vanillaChunkGeneration": "Vanilla chunk generation",
+    "customDebugScreen.template.vanillaChunkGeneration.description": "Chunk generation",
+
+    "customDebugScreen.template.vanillaChunkLoadStatus": "Vanilla chunk load status",
+    "customDebugScreen.template.vanillaChunkLoadStatus.description": "Chunk load status",
+
+    "customDebugScreen.template.vanillaChunkRendering": "Vanilla chunk rendering",
+    "customDebugScreen.template.vanillaChunkRendering.description": "Rendered sections, view distance, chunk rendering",
+
+    "customDebugScreen.template.vanillaReducedPerformanceImpactors": "Vanilla reduced performance impactors",
+    "customDebugScreen.template.vanillaReducedPerformanceImpactors.description": "Performance impactors",
+
+    "customDebugScreen.template.vanillaPerformanceImpactors": "Vanilla performance impactors",
+    "customDebugScreen.template.vanillaPerformanceImpactors.description": "Client and server chunks, performance impactors",
+
+    "customDebugScreen.template.vanillaMisc": "Vanilla misc",
+    "customDebugScreen.template.vanillaMisc.description": "Day, entities, simulation distance, GPU usage, light, local difficulty, ...",
+
+    "customDebugScreen.template.vanillaDetailedMemory": "Vanilla detailed memory",
+    "customDebugScreen.template.vanillaDetailedMemory.description": "Detailed memory usage",
+
+    "customDebugScreen.template.vanillaEntitySpawnCounts": "Vanilla entity spawn counts",
+    "customDebugScreen.template.vanillaEntitySpawnCounts.description": "Entities counting toward spawn caps",
+
+    "customDebugScreen.template.vanillaHeightmap": "Vanilla heightmap",
+    "customDebugScreen.template.vanillaHeightmap.description": "Heightmaps",
+
+    "customDebugScreen.template.vanillaLightmap": "Vanilla lightmap",
+    "customDebugScreen.template.vanillaLightmap.description": "Lightmap",
+
+    "customDebugScreen.template.vanillaMemory": "Vanilla memory",
+    "customDebugScreen.template.vanillaMemory.description": "Used memory, memory allocation rate, allocated memory",
+
+    "customDebugScreen.template.vanillaSystemSpecs": "Vanilla system specs",
+    "customDebugScreen.template.vanillaSystemSpecs.description": "Java version, CPU, window size, GPU, rendering backend",
+
+    "customDebugScreen.template.vanillaHelp": "Vanilla help",
+    "customDebugScreen.template.vanillaHelp.description": "Debug keybinds and visualizer visibilities",
+
+    "customDebugScreen.template.vanillaLookingAtBlock": "Vanilla looking at block",
+    "customDebugScreen.template.vanillaLookingAtBlock.description": "Coordinates, type, state, and tags",
+
+    "customDebugScreen.template.vanillaLookingAtFluid": "Vanilla looking at fluid",
+    "customDebugScreen.template.vanillaLookingAtFluid.description": "Coordinates, type, state, and tags",
+
+    "customDebugScreen.template.vanillaLookingAtEntity": "Vanilla looking at entity",
+    "customDebugScreen.template.vanillaLookingAtEntity.description": "Coordinates, state, and tags",
+
+
+
+    "customDebugScreen.presets.loadPreset": "Load preset",
+    "customDebugScreen.presets.load": "Load",
+    "customDebugScreen.presets.apply": "Apply",
+
+
+    "customDebugScreen.preset.default": "Default",
+    "customDebugScreen.preset.default.description": "The default from Custom Debug Screen.",
+
+    "customDebugScreen.preset.newVanillaDefault": "New vanilla",
+    "customDebugScreen.preset.newVanillaDefault.description": "The new vanilla \"default profile\" since 26.4.",
+
+    "customDebugScreen.preset.newVanillaPerformance": "New vanilla performance",
+    "customDebugScreen.preset.newVanillaPerformance.description": "The new vanilla \"performance profile\" since 26.4.",
+
+    "customDebugScreen.preset.oldVanillaDefault": "Old vanilla",
+    "customDebugScreen.preset.oldVanillaDefault.description": "The old vanilla \"default profile\" before 26.4.",
+
+    "customDebugScreen.preset.oldVanillaPerformance": "Old vanilla performance",
+    "customDebugScreen.preset.oldVanillaPerformance.description": "The old vanilla \"performance profile\" before 26.4.",
+
+
+
+    "customDebugScreen.documentation": "Documentation",
+
+
+    "customDebugScreen.documentation.variables": "Variables can be placed in {···} in plain entries and the values of named entries.",
+    "customDebugScreen.documentation.disappearing": "Variables without values hide their enclosing [···], or the entire entry if they aren't enclosed.",
+    "customDebugScreen.documentation.numbers": "Numeric variables end with # to round them, _ to round down, or ^ to round up, optionally followed by the number of decimal places.",
+    "customDebugScreen.documentation.escaping": "Where variables are available, literal {, }, [, and ] must be escaped as \\{, \\}, \\[, and \\].",
+
+
+    "customDebugScreen.variable.x": "X coordinate",
+    "customDebugScreen.variable.y": "Y coordinate",
+    "customDebugScreen.variable.z": "Z coordinate",
+
+    "customDebugScreen.variable.nether.x": "When in the Overworld: relative Nether X coordinate",
+    "customDebugScreen.variable.nether.y": "When in the Overworld: relative Nether Y coordinate",
+    "customDebugScreen.variable.nether.z": "When in the Overworld: relative Nether Z coordinate",
+
+    "customDebugScreen.variable.overworld.x": "When in the Nether: relative Overworld X coordinate",
+    "customDebugScreen.variable.overworld.y": "When in the Nether: relative Overworld Y coordinate",
+    "customDebugScreen.variable.overworld.z": "When in the Nether: relative Overworld Z coordinate",
+
+    "customDebugScreen.variable.in-chunk.x": "X coordinate within current 16×16×16 chunk",
+    "customDebugScreen.variable.in-chunk.y": "Y coordinate within current 16×16×16 chunk",
+    "customDebugScreen.variable.in-chunk.z": "Z coordinate within current 16×16×16 chunk",
+
+    "customDebugScreen.variable.facing.yaw": "Yaw (horizontal facing direction) from -180° (included) to 180° (excluded)",
+    "customDebugScreen.variable.facing.yaw.360": "Yaw from 0° (included) to 360° (excluded)",
+    "customDebugScreen.variable.facing.yaw.acc": "Accumulated yaw",
+    "customDebugScreen.variable.facing.pitch": "Pitch (vertical facing direction) from -90° (up, included) to 90° (down, included)",
+
+    "customDebugScreen.variable.vel.x": "X velocity in blocks per tick",
+    "customDebugScreen.variable.vel.x.sec": "X velocity in blocks per second",
+    "customDebugScreen.variable.vel.y": "Y velocity in blocks per tick",
+    "customDebugScreen.variable.vel.y.sec": "Y velocity in blocks per second",
+    "customDebugScreen.variable.vel.z": "Z velocity in blocks per tick",
+    "customDebugScreen.variable.vel.z.sec": "Z velocity in blocks per second",
+
+    "customDebugScreen.variable.speed.horizontal": "Horizontal speed in blocks per tick",
+    "customDebugScreen.variable.speed.horizontal.sec": "Horizontal speed in blocks per second",
+    "customDebugScreen.variable.speed.total": "Total speed in blocks per tick",
+    "customDebugScreen.variable.speed.total.sec": "Total speed in blocks per second",
+
+    "customDebugScreen.variable.chunk.x": "X coordinate of chunk",
+    "customDebugScreen.variable.chunk.y": "Y coordinate of chunk",
+    "customDebugScreen.variable.chunk.z": "Z coordinate of chunk",
+    "customDebugScreen.variable.chunk-in-file.x": "X coordinate of chunk within region file",
+    "customDebugScreen.variable.chunk-in-file.z": "Z coordinate of chunk within region file",
+    "customDebugScreen.variable.chunk-file": "Name of region file",
+
+    "customDebugScreen.variable.facing.cardinal": "Name of faced cardinal direction (south, west, north, or east)",
+    "customDebugScreen.variable.facing.cardinal.cap": "Capitalized name of faced cardinal direction (South, West, North, or East)",
+    "customDebugScreen.variable.facing.axis": "Faced axis (Z+, X-, Z-, or X+)",
+    "customDebugScreen.variable.facing.axis.named": "Named faced axis (positive Z, negative X, negative Z, or positive X)",
+    "customDebugScreen.variable.facing.axis.named.cap": "Capitalized name faced axis (Positive Z, Negative X, Negative Z, or Positive X)",
+
+    "customDebugScreen.variable.biome": "Biome (minecraft:plains, mod:custom, ...)",
+    "customDebugScreen.variable.biome.no-mc": "Biome without minecraft-namespace (plains, mod:custom, ...)",
+    "customDebugScreen.variable.biome.no-ns": "Biome without namespace (plains, custom ...)",
+
+    "customDebugScreen.variable.dimension": "Dimension (minecraft:overworld, mod:custom, ...)",
+    "customDebugScreen.variable.dimension.no-mc": "Dimension without minecraft-namespace (overworld, mod:custom, ...)",
+    "customDebugScreen.variable.dimension.no-ns": "Dimension without namespace (overworld, custom, ...)",
+
+    "customDebugScreen.variable.health": "Health in points (half hearts)",
+    "customDebugScreen.variable.health.hearts": "Health in hearts",
+    "customDebugScreen.variable.health.max": "Maximum health in points",
+    "customDebugScreen.variable.health.max.hearts": "Maximum health in hearts",
+    "customDebugScreen.variable.health.absorption": "Absorption in points",
+    "customDebugScreen.variable.health.absorption.hearts": "Absorption in hearts",
+    "customDebugScreen.variable.health.%": "Health in percent",
+
+    "customDebugScreen.variable.food": "Food in points (half bars)",
+    "customDebugScreen.variable.food.bars": "Food in bars",
+    "customDebugScreen.variable.food.%": "Food in percent",
+    "customDebugScreen.variable.saturation": "Saturation in points",
+    "customDebugScreen.variable.saturation.bars": "Saturation in bars",
+    "customDebugScreen.variable.saturation.%": "Saturation in percent",
+    "customDebugScreen.variable.nourishment.%": "Food and saturation in percent",
+
+    "customDebugScreen.variable.air": "Air in points (half bubbles)",
+    "customDebugScreen.variable.air.bubbles": "Air in bubbles",
+    "customDebugScreen.variable.air.max": "Maximum air in points",
+    "customDebugScreen.variable.air.max.bubbles": "Maximum air in bubbles",
+    "customDebugScreen.variable.air.%": "Air in percent",
+
+    "customDebugScreen.variable.armor": "Armor in points (half bars)",
+    "customDebugScreen.variable.armor.bars": "Armor in bars",
+    "customDebugScreen.variable.armor.%": "Armor in percent",
+
+    "customDebugScreen.variable.xp.levels": "Whole experience levels",
+    "customDebugScreen.variable.xp.levels.partial": "Partial experience levels",
+    "customDebugScreen.variable.xp.points": "Experience points since last level",
+    "customDebugScreen.variable.xp.points.remaining": "Experience points until next level",
+    "customDebugScreen.variable.xp.points.next": "Experience points for next level",
+    "customDebugScreen.variable.xp.points.total": "Total experience points",
+    "customDebugScreen.variable.xp.points.%": "Progress to next experience level in percent",
+
+    "customDebugScreen.variable.mood.%": "Mood in percent",
+
+    "customDebugScreen.variable.day": "Day (incrementing at sunrise)",
+    "customDebugScreen.variable.time": "Time in ticks since sunrise",
+    "customDebugScreen.variable.time.24h": "24-hour time",
+    "customDebugScreen.variable.time.12h": "12-hour time with am or pm",
+
+    "customDebugScreen.variable.weather": "Weather (clear, rain, or thunder)",
+    "customDebugScreen.variable.weather.cap": "Capitalized weather (Clear, Rain, or Thunder)",
+    "customDebugScreen.variable.weather.optional": "Weather, hidden if clear (hidden, rain, or thunder)",
+    "customDebugScreen.variable.weather.optional.cap": "Capitalized weather, hidden if clear (hidden, Rain, or Thunder)",
+
+    "customDebugScreen.variable.light": "Light at block",
+    "customDebugScreen.variable.light.sky": "Sky light at block",
+    "customDebugScreen.variable.light.block": "Block light at block",
+
+    "customDebugScreen.variable.local-difficulty": "Local difficulty",
+    "customDebugScreen.variable.local-difficulty.special-multiplier": "Special local difficulty multiplier",
+
+    "customDebugScreen.variable.difficulty": "Difficulty (peaceful, easy, normal, hard, or hardcore)",
+    "customDebugScreen.variable.difficulty.cap": "Capitalized difficulty (Peaceful, Easy, Normal, Hard, or Hardcore)",
+
+    "customDebugScreen.variable.gamemode": "Gamemode (survival, adventure, creative, or spectator)",
+    "customDebugScreen.variable.gamemode.cap": "Capitalized gamemode (Survival, Adventure, Creative, or Spectator)",
+
+    "customDebugScreen.variable.target.block.x": "X coordinate of looked at block",
+    "customDebugScreen.variable.target.block.y": "Y coordinate of looked at block",
+    "customDebugScreen.variable.target.block.z": "Z coordinate of looked at block",
+    "customDebugScreen.variable.target.block.type": "Type of looked at block (minecraft:grass, mod:custom, ...)",
+    "customDebugScreen.variable.target.block.type.no-mc": "Type of looked at block without minecraft-namespace (grass, mod:custom, ...)",
+    "customDebugScreen.variable.target.block.type.no-ns": "Type of looked at block without namespace (grass, custom, ...)",
+    "customDebugScreen.variable.target.block.tags": "Tags of looked at block (minecraft:logs, mod:custom, ...)",
+    "customDebugScreen.variable.target.block.tags.no-mc": "Tags of looked at block without minecraft-namespace (logs, mod:custom, ...)",
+    "customDebugScreen.variable.target.block.tags.no-ns": "Tags of looked at block without namespace (logs, custom, ...)",
+
+    "customDebugScreen.variable.target.fluid.x": "X coordinate of looked at fluid",
+    "customDebugScreen.variable.target.fluid.y": "Y coordinate of looked at fluid",
+    "customDebugScreen.variable.target.fluid.z": "Z coordinate of looked at fluid",
+    "customDebugScreen.variable.target.fluid.type": "Type of looked at fluid (minecraft:water, mod:custom, ...)",
+    "customDebugScreen.variable.target.fluid.type.no-mc": "Type of looked at fluid without minecraft-namespace (water, mod:custom, ...)",
+    "customDebugScreen.variable.target.fluid.type.no-ns": "Type of looked at fluid without namespace (water, custom, ...)",
+    "customDebugScreen.variable.target.fluid.tags": "Tags of looked at fluid (minecraft:swimmable, mod:custom, ...)",
+    "customDebugScreen.variable.target.fluid.tags.no-mc": "Tags of looked at fluid without minecraft-namespace (swimmable, mod:custom, ...)",
+    "customDebugScreen.variable.target.fluid.tags.no-ns": "Tags of looked at fluid without namespace (swimmable, custom, ...)",
+
+    "customDebugScreen.variable.target.entity.x": "X coordinate of looked at entity",
+    "customDebugScreen.variable.target.entity.y": "Y coordinate of looked at entity",
+    "customDebugScreen.variable.target.entity.z": "Z coordinate of looked at entity",
+    "customDebugScreen.variable.target.entity.type": "Type of looked at entity (minecraft:axolotl, mod:custom, ...)",
+    "customDebugScreen.variable.target.entity.type.no-mc": "Type of looked at entity without minecraft-namespace (axolotl, mod:custom, ...)",
+    "customDebugScreen.variable.target.entity.type.no-ns": "Type of looked at entity without namespace (axolotl, custom, ...)",
+    "customDebugScreen.variable.target.entity.tags": "Tags of looked at entity (minecraft:aquatic, mod:custom, ...)",
+    "customDebugScreen.variable.target.entity.tags.no-mc": "Tags of looked at entity without minecraft-namespace (aquatic, mod:custom, ...)",
+    "customDebugScreen.variable.target.entity.tags.no-ns": "Tags of looked at entity without namespace (aquatic, custom, ...)",
+
+    "customDebugScreen.variable.entity-spawns.chunks": "Entity spawning chunks",
+
+    "customDebugScreen.variable.entity-spawns.category.monster": "Existing monster counting toward the spawn cap",
+    "customDebugScreen.variable.entity-spawns.category.creature": "Existing creatures counting toward the spawn cap",
+    "customDebugScreen.variable.entity-spawns.category.ambient": "Existing ambient mobs counting toward the spawn cap",
+    "customDebugScreen.variable.entity-spawns.category.axolotl": "Existing axolotls counting toward the spawn cap",
+    "customDebugScreen.variable.entity-spawns.category.underground-water-creature": "Existing underground water creatures counting toward the spawn cap",
+    "customDebugScreen.variable.entity-spawns.category.water-creature": "Existing water creature counting toward the spawn cap",
+    "customDebugScreen.variable.entity-spawns.category.water-ambient": "Existing water ambient counting toward the spawn cap",
+    "customDebugScreen.variable.entity-spawns.category.misc": "Existing miscellaneous mobs counting toward the spawn cap",
+
+    "customDebugScreen.variable.height.worldgen-surface": "World generation surface height if client and server match",
+    "customDebugScreen.variable.height.worldgen-surface.client": "Client side world generation surface height",
+    "customDebugScreen.variable.height.worldgen-surface.server": "Server side world generation surface height",
+    "customDebugScreen.variable.height.worldgen-surface.diff.client": "Client side world generation surface height if client and server don't match",
+    "customDebugScreen.variable.height.worldgen-surface.diff.server": "Server side world generation surface height if client and server don't match",
+
+    "customDebugScreen.variable.height.surface": "Surface height if client and server match",
+    "customDebugScreen.variable.height.surface.client": "Client side surface height",
+    "customDebugScreen.variable.height.surface.server": "Server side surface height",
+    "customDebugScreen.variable.height.surface.diff.client": "Client side surface height if client and server don't match",
+    "customDebugScreen.variable.height.surface.diff.server": "Server side surface height if client and server don't match",
+
+    "customDebugScreen.variable.height.worldgen-ocean-floor": "World generation ocean floor height if client and server match",
+    "customDebugScreen.variable.height.worldgen-ocean-floor.client": "Client side world generation ocean floor height",
+    "customDebugScreen.variable.height.worldgen-ocean-floor.server": "Server side world generation ocean floor height",
+    "customDebugScreen.variable.height.worldgen-ocean-floor.diff.client": "Client side world generation ocean floor height if client and server don't match",
+    "customDebugScreen.variable.height.worldgen-ocean-floor.diff.server": "Server side world generation ocean floor height if client and server don't match",
+
+    "customDebugScreen.variable.height.ocean-floor": "Ocean floor height if client and server match",
+    "customDebugScreen.variable.height.ocean-floor.client": "Client side world generation ocean floor height",
+    "customDebugScreen.variable.height.ocean-floor.server": "Server side world generation ocean floor height",
+    "customDebugScreen.variable.height.ocean-floor.diff.client": "Client side ocean floor height if client and server don't match",
+    "customDebugScreen.variable.height.ocean-floor.diff.server": "Server side ocean floor height if client and server don't match",
+
+    "customDebugScreen.variable.height.motion-blocking": "Motion block height if client and server match",
+    "customDebugScreen.variable.height.motion-blocking.client": "Client side motion blocking height",
+    "customDebugScreen.variable.height.motion-blocking.server": "Server side world generation ocean floor height",
+    "customDebugScreen.variable.height.motion-blocking.diff.client": "Client side motion blocking height if client and server don't match",
+    "customDebugScreen.variable.height.motion-blocking.diff.server": "Server side motion blocking height if client and server don't match",
+
+    "customDebugScreen.variable.height.motion-blocking-non-leaves": "Motion blocking non-leaves height if client and server match",
+    "customDebugScreen.variable.height.motion-blocking-non-leaves.client": "Client side motion blocking non-leaves height",
+    "customDebugScreen.variable.height.motion-blocking-non-leaves.server": "Server side world generation ocean floor height",
+    "customDebugScreen.variable.height.motion-blocking-non-leaves.diff.client": "Client side motion blocking non-leaves height if client and server don't match",
+    "customDebugScreen.variable.height.motion-blocking-non-leaves.diff.server": "Server side motion blocking non-leaves height if client and server don't match",
+
+    "customDebugScreen.variable.key.debug": "Debug key",
+    "customDebugScreen.variable.key.debug.config": "Debug configuration key",
+
+    "customDebugScreen.variable.key.debug.crash": "Crash key",
+    "customDebugScreen.variable.key.debug.reload-chunks": "Reload chunks key",
+    "customDebugScreen.variable.key.debug.clear-chat": "Clear chat key",
+    "customDebugScreen.variable.key.debug.copy-recreate-command": "Copy recreate command key",
+    "customDebugScreen.variable.key.debug.spectate": "Spectate key",
+    "customDebugScreen.variable.key.debug.gamemode": "Gamemode key",
+    "customDebugScreen.variable.key.debug.focus-pause": "Focus pause key",
+    "customDebugScreen.variable.key.debug.dump-dynamic-textures": "Dump dynamic textures key",
+    "customDebugScreen.variable.key.debug.reload-resource-packs": "Reload resource packs key",
+    "customDebugScreen.variable.key.debug.profile": "Profile key",
+    "customDebugScreen.variable.key.debug.copy-locations": "Copy locations key",
+    "customDebugScreen.variable.key.debug.dump-version": "Dump version key",
+    "customDebugScreen.variable.key.debug.translucency-mode": "Translucency mode key",
+
+    "customDebugScreen.variable.key.debug.profiler": "Profiler pie chart key",
+    "customDebugScreen.variable.key.debug.fps": "FPS and TPS graph key",
+    "customDebugScreen.variable.key.debug.network": "Network graph key",
+    "customDebugScreen.variable.key.debug.advanced-tooltips": "Advanced tooltips key",
+    "customDebugScreen.variable.key.debug.hitboxes": "Hitboxes key",
+    "customDebugScreen.variable.key.debug.chunk-borders": "Chunk borders key",
+
+    "customDebugScreen.variable.visibility.profiler": "Profiler pie chart visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.profiler.cap": "Capitalized profiler pie chart visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.fps": "FPS and TPS graph visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.fps.cap": "Capitalized FPS and TPS graph visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.network": "Network graph visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.network.cap": "Capitalized network graph visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.advanced-tooltips": "Advanced tooltips visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.advanced-tooltips.cap": "Capitalized advanced tooltips visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.3d-crosshair": "3D crosshair visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.3d-crosshair.cap": "Capitalized 3D crosshair visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.hitboxes": "Hitboxes visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.hitboxes.cap": "Capitalized hitboxes visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.chunk-borders": "Chunk borders visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.chunk-borders.cap": "Capitalized chunk borders visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.chunk-section-octree": "Chunk section octree visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.chunk-section-octree.cap": "Capitalized chunk section octree visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.chunk-section-paths": "Chunk section paths visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.chunk-section-paths.cap": "Capitalized chunk section paths visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.chunk-section-visibility": "Chunk section visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.chunk-section-visibility.cap": "Capitalized chunk section visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.block-light-levels": "Block light levels visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.block-light-levels.cap": "Capitalized block light levels visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.server-chunks": "Server chunks visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.server-chunks.cap": "Capitalized server chunks visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.collision-boxes": "Collision boxes visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.collision-boxes.cap": "Capitalized collision boxes visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.entity-supporting-blocks": "Entity supporting blocks visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.entity-supporting-blocks.cap": "Capitalized entity supporting blocks visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.heightmap": "Heightmap visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.heightmap.cap": "Capitalized heightmap visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.sky-light-levels": "Sky light levels visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.sky-light-levels.cap": "Capitalized sky light levels visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.sky-light-sections": "Sky light sections visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.sky-light-sections.cap": "Capitalized sky light sections visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.solid-faces": "Solid faces visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.solid-faces.cap": "Capitalized solid faces visibility (Hidden or Visible)",
+    "customDebugScreen.variable.visibility.water-levels": "Water levels visibility (hidden or visible)",
+    "customDebugScreen.variable.visibility.water-levels.cap": "Capitalized water levels visibility (Hidden or Visible)",
+
+    "customDebugScreen.variable.java.brand": "Java brand",
+    "customDebugScreen.variable.java.version": "Java version",
+
+    "customDebugScreen.variable.os.name": "Operating system name",
+    "customDebugScreen.variable.os.version": "Operating system version",
+    "customDebugScreen.variable.os.arch": "Operating system architecture",
+
+    "customDebugScreen.variable.client.loader": "Client loader (Fabric)",
+    "customDebugScreen.variable.client.brand": "Client brand (fabric)",
+    "customDebugScreen.variable.client.version": "Client version (26.1, 26.1 Snapshot 1, ...)",
+
+    "customDebugScreen.variable.client.chunks.loaded": "Client side loaded chunks",
+    "customDebugScreen.variable.client.chunks.max": "Maximum client side loaded chunks",
+
+    "customDebugScreen.variable.client.entities.loaded": "Client side loaded entities",
+    "customDebugScreen.variable.client.sections.containing-entities": "Sections containing client side loaded entities",
+    "customDebugScreen.variable.client.entity-chunks.ticking": "Client side ticking entity chunks",
+
+    "customDebugScreen.variable.server.address": "Server address",
+    "customDebugScreen.variable.server.version": "Server version (26.1, 26.1 Snapshot 1, ...)",
+    "customDebugScreen.variable.server.brand": "Server brand (fabric, ...)",
+
+    "customDebugScreen.variable.server.chunks.loaded": "Server side loaded chunks",
+
+    "customDebugScreen.variable.server.entities.known": "Server side known entities",
+    "customDebugScreen.variable.server.entities.loaded": "Server side loaded entities",
+    "customDebugScreen.variable.server.sections.containing-entities": "Server side sections containing entities",
+    "customDebugScreen.variable.server.entity-chunks.loaded": "Server side loaded entity chunks",
+    "customDebugScreen.variable.server.entity-chunks.ticking": "Server side ticking entity chunks",
+    "customDebugScreen.variable.server.entity-chunks.loading": "Server side loading entity chunks",
+    "customDebugScreen.variable.server.entity-chunks.unloading": "Server side unloading entity chunks",
+
+    "customDebugScreen.variable.cpu.name": "CPU name",
+    "customDebugScreen.variable.cpu.cores": "CPU cores",
+    "customDebugScreen.variable.cpu.threads": "CPU threads",
+
+    "customDebugScreen.variable.gpu.name": "GPU name",
+    "customDebugScreen.variable.gpu.vendor": "GPU vendor (nvidia, ...)",
+    "customDebugScreen.variable.gpu.vendor.cap": "Capitalized GPU vendor (Nvidia, ...)",
+    "customDebugScreen.variable.gpu.vendor.caps": "Fully capitalized GPU vendor (NVIDIA, ...)",
+    "customDebugScreen.variable.gpu.type": "GPU type (software, integrated, discrete, virtual)",
+    "customDebugScreen.variable.gpu.type.cap": "Capitalized GPU type (Software, Integrated, Discrete, Virtual)",
+    "customDebugScreen.variable.gpu.type.short": "Short GPU type (software, iGPU, dGPU, vGPU)",
+    "customDebugScreen.variable.gpu.type.short.cap": "Capitalized short GPU type (Software, iGPU, dGPU, vGPU)",
+    "customDebugScreen.variable.gpu.usage.%": "GPU usage in percent",
+
+    "customDebugScreen.variable.sounds.buffers": "Sound buffers",
+    "customDebugScreen.variable.sounds.channels.static.used": "Used static sound channels",
+    "customDebugScreen.variable.sounds.channels.static.max": "Maximum static sound channels",
+    "customDebugScreen.variable.sounds.channels.streaming.used": "Used streaming sound channels",
+    "customDebugScreen.variable.sounds.channels.streaming.max": "Maximum streaming sound channels",
+
+    "customDebugScreen.variable.window.width": "Window width in pixels",
+    "customDebugScreen.variable.window.width.points": "Window width in points",
+    "customDebugScreen.variable.window.height": "Window height in pixels",
+    "customDebugScreen.variable.window.height.points": "Window height in points",
+
+    "customDebugScreen.variable.screen.density": "Pixels per point along an axis",
+    "customDebugScreen.variable.screen.density.optional": "Pixels per point along an axis, hidden if 1",
+
+    "customDebugScreen.variable.account.name": "Account name",
+    "customDebugScreen.variable.account.uuid": "Account UUID",
+    "customDebugScreen.variable.account.uuid.caps": "Fully capitalized account UUID",
+
+    "customDebugScreen.variable.fps": "FPS",
+    "customDebugScreen.variable.fps.max": "Maximum FPS, ∞ if unlimited",
+    "customDebugScreen.variable.fps.max.named": "Maximum FPS, inf if unlimited",
+    "customDebugScreen.variable.fps.max.optional": "Maximum FPS, hidden if unlimited",
+    "customDebugScreen.variable.fps.settings-max": "Maximum FPS set in settings, ∞ if unlimited",
+    "customDebugScreen.variable.fps.settings-max.named": "Maximum FPS set in settings, inf if unlimited",
+    "customDebugScreen.variable.fps.settings-max.optional": "Maximum FPS set in settings, hidden if unlimited",
+    "customDebugScreen.variable.fps.screen": "Screen FPS",
+
+    "customDebugScreen.variable.tps": "TPS, hidden if on server",
+    "customDebugScreen.variable.tps.estimate": "Estimated TPS, hidden if in singleplayer",
+    "customDebugScreen.variable.tps.max": "Maximum TPS, ∞ if sprinting",
+    "customDebugScreen.variable.tps.max.optional": "Maximum TPS, hidden if sprinting",
+
+    "customDebugScreen.variable.mspt": "MSPT, hidden if on server",
+    "customDebugScreen.variable.mspt.optional": "MSPT, hidden if on server or less than maximum",
+    "customDebugScreen.variable.mspt.estimate": "Estimated TPS, hidden if in singleplayer",
+    "customDebugScreen.variable.mspt.estimate.optional": "Estimated MSPT, hidden if in singleplayer or less than maximum",
+    "customDebugScreen.variable.mspt.max": "Maximum MSPT",
+    "customDebugScreen.variable.mspt.max.optional": "Maximum MSPT, hidden if sprinting",
+
+    "customDebugScreen.variable.run-status": "Run status (running, frozen, stepping, or sprinting)",
+    "customDebugScreen.variable.run-status.cap": "Capitalized status (Running, Frozen, Stepping, or Sprinting)",
+    "customDebugScreen.variable.run-status.long": "Long status (running, frozen, frozen - stepping, or sprinting)",
+    "customDebugScreen.variable.run-status.optional": "Run status, hidden if running (hidden, frozen, stepping, or sprinting)",
+    "customDebugScreen.variable.run-status.optional.cap": "Capitalized status, hidden if running (hidden, Frozen, Stepping, or Sprinting)",
+    "customDebugScreen.variable.run-status.optional.long": "Run status, hidden if running (hidden, frozen, stepping, or sprinting)",
+
+    "customDebugScreen.variable.rendering.distance": "Viewing distance",
+
+    "customDebugScreen.variable.rendering.backend": "Rendering backend (OpenGL or Vulkan)",
+    "customDebugScreen.variable.rendering.driver": "Rendering driver",
+    "customDebugScreen.variable.rendering.dxgi": "DXGI (on or off)",
+    "customDebugScreen.variable.rendering.dxgi.cap": "Capitalized DXGI (On or Off)",
+
+    "customDebugScreen.variable.rendering.presentation-mode": "Rendering presentation mode (intermediate, mailbox, fifo, or fifo relaxed)",
+    "customDebugScreen.variable.rendering.presentation-mode.cap": "Capitalized rendering presentation mode (Intermediate, Mailbox, FIFO, or FIFO relaxed)",
+
+    "customDebugScreen.variable.rendering.chunks.rendered": "Rendered chunks",
+    "customDebugScreen.variable.rendering.chunks.total": "Total chunks",
+    "customDebugScreen.variable.rendering.chunks.queued": "Queued chunks",
+    "customDebugScreen.variable.rendering.buffers.available": "Available buffers",
+    "customDebugScreen.variable.rendering.entities.rendered": "Rendered entities",
+    "customDebugScreen.variable.rendering.entities.total": "Total entities",
+
+    "customDebugScreen.variable.rendering.culling": "Culling (on or off)",
+    "customDebugScreen.variable.rendering.culling.cap": "Capitalized culling (On or Off)",
+    "customDebugScreen.variable.rendering.culling.optional": "Culling, hidden if on (hidden or off)",
+    "customDebugScreen.variable.rendering.culling.optional.cap": "Capitalized culling, hidden if on (hidden or off)",
+
+    "customDebugScreen.variable.graphics.improved-transparency": "Improved transparency (on or off)",
+    "customDebugScreen.variable.graphics.improved-transparency.cap": "Capitalized improved transparency (On or Off)",
+    "customDebugScreen.variable.graphics.clouds": "Clouds (off, fast, or fancy)",
+    "customDebugScreen.variable.graphics.clouds.cap": "Capitalized clouds (Off, Fast, or Fancy)",
+    "customDebugScreen.variable.graphics.biome-blending.radius": "Biome blending radius",
+    "customDebugScreen.variable.graphics.biome-blending.diameter": "Biome blending diameter",
+    "customDebugScreen.variable.graphics.texture-filtering": "Texture filtering (none, rgss, anisotropic 2x, anisotropic 4x, or anisotropic 8x)",
+    "customDebugScreen.variable.graphics.texture-filtering.cap": "Capitalized texture filtering (None, RGSS, Anisotropic 2x, Anisotropic 4x, or Anisotropic 8x)",
+    "customDebugScreen.variable.graphics.multi-draw": "Multi draw (on or off)",
+    "customDebugScreen.variable.graphics.multi-draw.cap": "Capitalized multi draw (On or Off)",
+    "customDebugScreen.variable.graphics.post-effects": "Post effects",
+
+    "customDebugScreen.variable.particles.single-quad": "Single quad particles",
+    "customDebugScreen.variable.particles.single-quad.optional": "Single quad particles, hidden if 0",
+    "customDebugScreen.variable.particles.item-pickup": "Item pickup particles",
+    "customDebugScreen.variable.particles.item-pickup.optional": "Item pickup particles, hidden if 0",
+    "customDebugScreen.variable.particles.elder-guardian": "Elder guardian particles",
+    "customDebugScreen.variable.particles.elder-guardian.optional": "Elder guardian particles, hidden if 0",
+    "customDebugScreen.variable.particles.no-render": "No render particles",
+    "customDebugScreen.variable.particles.no-render.optional": "No render particles, hidden if 0",
+    "customDebugScreen.variable.particles.total": "Total particles",
+    "customDebugScreen.variable.particles.total.optional": "Total particles, hidden if 0",
+
+    "customDebugScreen.variable.simulation.distance": "Simulation distance",
+
+    "customDebugScreen.variable.protocol.version": "Decimal protocol version",
+    "customDebugScreen.variable.protocol.version.hex": "Hexadecimal protocol version",
+
+    "customDebugScreen.variable.resource-pack.version": "Resource pack version",
+
+    "customDebugScreen.variable.data-pack.version": "Data pack version",
+
+    "customDebugScreen.variable.connection.ping.ms": "Ping in milliseconds",
+    "customDebugScreen.variable.connection.ping.sec": "Ping in seconds",
+
+    "customDebugScreen.variable.packets.sent.avg.sec": "Average packets sent per second",
+    "customDebugScreen.variable.packets.received.avg.sec": "Average packets received per second",
+
+    "customDebugScreen.variable.sounds.buffers.kb": "Sound buffers in kB",
+    "customDebugScreen.variable.sounds.buffers.kib": "Sound buffers in KiB",
+    "customDebugScreen.variable.sounds.buffers.mb": "Sound buffers in MB",
+    "customDebugScreen.variable.sounds.buffers.mib": "Sound buffers in MiB",
+
+    "customDebugScreen.variable.memory.heap.initial.kb": "Initial heap memory in kB",
+    "customDebugScreen.variable.memory.heap.initial.kib": "Initial heap memory in KiB",
+    "customDebugScreen.variable.memory.heap.initial.mb": "Initial heap memory in MB",
+    "customDebugScreen.variable.memory.heap.initial.mib": "Initial heap memory in MiB",
+    "customDebugScreen.variable.memory.heap.initial.gb": "Initial heap memory in GB",
+    "customDebugScreen.variable.memory.heap.initial.gib": "Initial heap memory in GiB",
+
+    "customDebugScreen.variable.memory.heap.used.kb": "Used heap memory in kB",
+    "customDebugScreen.variable.memory.heap.used.kib": "Used heap memory in KiB",
+    "customDebugScreen.variable.memory.heap.used.mb": "Used heap memory in MB",
+    "customDebugScreen.variable.memory.heap.used.mib": "Used heap memory in MiB",
+    "customDebugScreen.variable.memory.heap.used.gb": "Used heap memory in GB",
+    "customDebugScreen.variable.memory.heap.used.gib": "Used heap memory in GiB",
+
+    "customDebugScreen.variable.memory.heap.committed.kb": "Committed heap memory in kB",
+    "customDebugScreen.variable.memory.heap.committed.kib": "Committed heap memory in KiB",
+    "customDebugScreen.variable.memory.heap.committed.mb": "Committed heap memory in MB",
+    "customDebugScreen.variable.memory.heap.committed.mib": "Committed heap memory in MiB",
+    "customDebugScreen.variable.memory.heap.committed.gb": "Committed heap memory in GB",
+    "customDebugScreen.variable.memory.heap.committed.gib": "Committed heap memory in GiB",
+
+    "customDebugScreen.variable.memory.heap.max.kb": "Maximum heap memory in kB",
+    "customDebugScreen.variable.memory.heap.max.kib": "Maximum heap memory in KiB",
+    "customDebugScreen.variable.memory.heap.max.mb": "Maximum heap memory in MB",
+    "customDebugScreen.variable.memory.heap.max.mib": "Maximum heap memory in MiB",
+    "customDebugScreen.variable.memory.heap.max.gb": "Maximum heap memory in GB",
+    "customDebugScreen.variable.memory.heap.max.gib": "Maximum heap memory in GiB",
+
+    "customDebugScreen.variable.memory.heap.free.committed.kb": "Free amount of committed heap memory in kB",
+    "customDebugScreen.variable.memory.heap.free.committed.kib": "Free amount of committed heap memory in KiB",
+    "customDebugScreen.variable.memory.heap.free.committed.mb": "Free amount of committed heap memory in MB",
+    "customDebugScreen.variable.memory.heap.free.committed.mib": "Free amount of committed heap memory in MiB",
+    "customDebugScreen.variable.memory.heap.free.committed.gb": "Free amount of committed heap memory in GB",
+    "customDebugScreen.variable.memory.heap.free.committed.gib": "Free amount of committed heap memory in GiB",
+
+    "customDebugScreen.variable.memory.heap.free.max.kb": "Free amount of maximum heap memory in kB",
+    "customDebugScreen.variable.memory.heap.free.max.kib": "Free amount of maximum heap memory in KiB",
+    "customDebugScreen.variable.memory.heap.free.max.mb": "Free amount of maximum heap memory in MB",
+    "customDebugScreen.variable.memory.heap.free.max.mib": "Free amount of maximum heap memory in MiB",
+    "customDebugScreen.variable.memory.heap.free.max.gb": "Free amount of maximum heap memory in GB",
+    "customDebugScreen.variable.memory.heap.free.max.gib": "Free amount of maximum heap memory in GiB",
+
+    "customDebugScreen.variable.memory.heap.used.%.committed": "Used percentage of committed heap memory",
+    "customDebugScreen.variable.memory.heap.used.%.max": "Used percentage of maximum heap memory",
+    "customDebugScreen.variable.memory.heap.committed.%.max": "Committed percentage of maximum heap memory",
+    "customDebugScreen.variable.memory.heap.free.%.committed": "Free percentage of committed heap memory",
+    "customDebugScreen.variable.memory.heap.free.%.max": "Free percentage of maximum heap memory",
+
+    "customDebugScreen.variable.memory.heap.allocation-rate.kb.sec": "kB allocated per second",
+    "customDebugScreen.variable.memory.heap.allocation-rate.kib.sec": "KiB allocated per second",
+    "customDebugScreen.variable.memory.heap.allocation-rate.mb.sec": "MB allocated per second",
+    "customDebugScreen.variable.memory.heap.allocation-rate.mib.sec": "MiB allocated per second",
+    "customDebugScreen.variable.memory.heap.allocation-rate.gb.sec": "GB allocated per second",
+    "customDebugScreen.variable.memory.heap.allocation-rate.gib.sec": "GiB allocated per second",
+
+    "customDebugScreen.variable.memory.non-heap.initial.kb": "Initial non-heap memory in kB",
+    "customDebugScreen.variable.memory.non-heap.initial.kib": "Initial non-heap memory in KiB",
+    "customDebugScreen.variable.memory.non-heap.initial.mb": "Initial non-heap memory in MB",
+    "customDebugScreen.variable.memory.non-heap.initial.mib": "Initial non-heap memory in MiB",
+    "customDebugScreen.variable.memory.non-heap.initial.gb": "Initial non-heap memory in GB",
+    "customDebugScreen.variable.memory.non-heap.initial.gib": "Initial non-heap memory in GiB",
+
+    "customDebugScreen.variable.memory.non-heap.used.kb": "Used non-heap memory in kB",
+    "customDebugScreen.variable.memory.non-heap.used.kib": "Used non-heap memory in KiB",
+    "customDebugScreen.variable.memory.non-heap.used.mb": "Used non-heap memory in MB",
+    "customDebugScreen.variable.memory.non-heap.used.mib": "Used non-heap memory in MiB",
+    "customDebugScreen.variable.memory.non-heap.used.gb": "Used non-heap memory in GB",
+    "customDebugScreen.variable.memory.non-heap.used.gib": "Used non-heap memory in GiB",
+
+    "customDebugScreen.variable.memory.non-heap.committed.kb": "Committed non-heap memory in kB",
+    "customDebugScreen.variable.memory.non-heap.committed.kib": "Committed non-heap memory in KiB",
+    "customDebugScreen.variable.memory.non-heap.committed.mb": "Committed non-heap memory in MB",
+    "customDebugScreen.variable.memory.non-heap.committed.mib": "Committed non-heap memory in MiB",
+    "customDebugScreen.variable.memory.non-heap.committed.gb": "Committed non-heap memory in GB",
+    "customDebugScreen.variable.memory.non-heap.committed.gib": "Committed non-heap memory in GiB",
+
+    "customDebugScreen.variable.memory.non-heap.max.kb": "Maximum non-heap memory in kB",
+    "customDebugScreen.variable.memory.non-heap.max.kib": "Maximum non-heap memory in KiB",
+    "customDebugScreen.variable.memory.non-heap.max.mb": "Maximum non-heap memory in MB",
+    "customDebugScreen.variable.memory.non-heap.max.mib": "Maximum non-heap memory in MiB",
+    "customDebugScreen.variable.memory.non-heap.max.gb": "Maximum non-heap memory in GB",
+    "customDebugScreen.variable.memory.non-heap.max.gib": "Maximum non-heap memory in GiB",
+
+    "customDebugScreen.variable.memory.non-heap.free.committed.kb": "Free amount of committed non-heap memory in kB",
+    "customDebugScreen.variable.memory.non-heap.free.committed.kib": "Free amount of committed non-heap memory in KiB",
+    "customDebugScreen.variable.memory.non-heap.free.committed.mb": "Free amount of committed non-heap memory in MB",
+    "customDebugScreen.variable.memory.non-heap.free.committed.mib": "Free amount of committed non-heap memory in MiB",
+    "customDebugScreen.variable.memory.non-heap.free.committed.gb": "Free amount of committed non-heap memory in GB",
+    "customDebugScreen.variable.memory.non-heap.free.committed.gib": "Free amount of committed non-heap memory in GiB",
+
+    "customDebugScreen.variable.memory.non-heap.free.max.kb": "Free amount of maximum non-heap memory in kB",
+    "customDebugScreen.variable.memory.non-heap.free.max.kib": "Free amount of maximum non-heap memory in KiB",
+    "customDebugScreen.variable.memory.non-heap.free.max.mb": "Free amount of maximum non-heap memory in MB",
+    "customDebugScreen.variable.memory.non-heap.free.max.mib": "Free amount of maximum non-heap memory in MiB",
+    "customDebugScreen.variable.memory.non-heap.free.max.gb": "Free amount of maximum non-heap memory in GB",
+    "customDebugScreen.variable.memory.non-heap.free.max.gib": "Free amount of maximum non-heap memory in GiB",
+
+    "customDebugScreen.variable.memory.non-heap.used.%.committed": "Used percentage of committed non-heap memory",
+    "customDebugScreen.variable.memory.non-heap.used.%.max": "Used percentage of maximum non-heap memory",
+    "customDebugScreen.variable.memory.non-heap.committed.%.max": "Committed percentage of maximum non-heap memory",
+    "customDebugScreen.variable.memory.non-heap.free.%.committed": "Free percentage of committed non-heap memory",
+    "customDebugScreen.variable.memory.non-heap.free.%.max": "Free percentage of maximum non-heap memory"
+}

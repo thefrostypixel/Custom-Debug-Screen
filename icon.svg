@@ -1,0 +1,28 @@
+<svg viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+    <!--<rect x="0" y="0" width="360" height="360" fill="#000"/>-->
+
+    <rect x="16" y="114" width="328" height="80" rx="24" ry="24" fill="#303030"/>
+    <rect x="16" y="168" width="328" height="24" fill="#505050"/>
+    <rect x="16" y="168" width="328" height="176" rx="24" ry="24" fill="#505050"/>
+
+    <text x="44" y="92" font-size="32" font-family="Minecraft" fill="#606060">Custom</text>
+    <text x="40" y="88" font-size="32" font-family="Minecraft" fill="#C0C0C0">Custom</text>
+
+    <text x="210" y="98" font-size="80" font-family="Minecraft" fill="#606060">F3</text>
+    <text x="200" y="88" font-size="80" font-family="Minecraft" fill="#C0C0C0">F3</text>
+
+    <text x="184" y="158" text-anchor="middle" font-size="32" font-family="Minecraft" fill="#606060">Debug Screen</text>
+    <text x="180" y="154" text-anchor="middle" font-size="32" font-family="Minecraft" fill="#C0C0C0">Debug Screen</text>
+
+    <path d="M74 196H140" stroke-width="18" stroke-linecap="round" stroke="#707070"/>
+    <path d="M180 196H286" stroke-width="18" stroke-linecap="round" stroke="#808080"/>
+
+    <path d="M44 236H140" stroke-width="18" stroke-linecap="round" stroke="#707070"/>
+    <path d="M180 236H256" stroke-width="18" stroke-linecap="round" stroke="#808080"/>
+
+    <path d="M64 276H140" stroke-width="18" stroke-linecap="round" stroke="#707070"/>
+    <path d="M180 276H316" stroke-width="18" stroke-linecap="round" stroke="#808080"/>
+
+    <path d="M84 316H140" stroke-width="18" stroke-linecap="round" stroke="#707070"/>
+    <path d="M180 316H296" stroke-width="18" stroke-linecap="round" stroke="#808080"/>
+</svg>
