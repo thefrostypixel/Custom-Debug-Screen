@@ -71,30 +71,36 @@ public abstract class DebugScreenOverlayMixin {
             screenHeight = graphics.guiHeight();
         }
 
-        DebugScreenRenderer.render(graphics, screenWidth, screenHeight, minecraft.debugEntries.isOverlayVisible());
+        try (Zone zone = Profiler.get().zone("overlay")) {
+            DebugScreenRenderer.render(graphics, screenWidth, screenHeight, minecraft.debugEntries.isOverlayVisible());
+        }
 
         graphics.nextStratum();
         profilerPieChart.setBottomOffset(5);
 
         if (showFpsCharts()) {
-            fpsChart.extractRenderState(graphics, /*? if >26.3-* {*/0,/*?}*/ fpsChart.getWidth(screenWidth / 2), screenHeight);
-            if (tickTimeLogger.size() > 0) {
-                int width = tpsChart.getWidth(screenWidth / 2);
-                tpsChart.extractRenderState(graphics, screenWidth - width, width/*? if >26.3-* {*/, screenHeight/*?}*/);
-                profilerPieChart.setBottomOffset(tpsChart.getFullHeight() + 5);
+            try (Zone zone = Profiler.get().zone("fpsChart")) {
+                fpsChart.extractRenderState(graphics, /*? if >26.3-* {*/0,/*?}*/ fpsChart.getWidth(screenWidth / 2), screenHeight);
+                if (tickTimeLogger.size() > 0) {
+                    int width = tpsChart.getWidth(screenWidth / 2);
+                    tpsChart.extractRenderState(graphics, screenWidth - width, width/*? if >26.3-* {*/, screenHeight/*?}*/);
+                    profilerPieChart.setBottomOffset(tpsChart.getFullHeight() + 5);
+                }
             }
         }
 
         if (showNetworkCharts() && minecraft.getConnection() != null) {
-            if (!minecraft.isLocalServer()) {
-                bandwidthChart.extractRenderState(graphics, /*? if >26.3-* {*/0,/*?}*/ bandwidthChart.getWidth(screenWidth / 2), screenHeight);
+            try (Zone zone = Profiler.get().zone("networkChart")) {
+                if (!minecraft.isLocalServer()) {
+                    bandwidthChart.extractRenderState(graphics, /*? if >26.3-* {*/0,/*?}*/ bandwidthChart.getWidth(screenWidth / 2), screenHeight);
+                }
+                int width = pingChart.getWidth(screenWidth / 2);
+                pingChart.extractRenderState(graphics, screenWidth - width, width/*? if >26.3-* {*/, screenHeight/*?}*/);
+                profilerPieChart.setBottomOffset(pingChart.getFullHeight() + 5);
             }
-            int width = pingChart.getWidth(screenWidth / 2);
-            pingChart.extractRenderState(graphics, screenWidth - width, width/*? if >26.3-* {*/, screenHeight/*?}*/);
-            profilerPieChart.setBottomOffset(pingChart.getFullHeight() + 5);
         }
 
-        try (Zone profilerPieZone = profiler.zone("profilerPie")) {
+        try (Zone zone = profiler.zone("profilerPie")) {
             profilerPieChart.extractRenderState(graphics/*? if >26.3-* {*/, screenWidth, screenHeight/*?}*/);
         }
 

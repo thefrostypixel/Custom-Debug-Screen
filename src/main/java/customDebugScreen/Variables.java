@@ -21,6 +21,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.util.Mth;
 /*? if >26.3-* {*/import net.minecraft.util.Util;/*?}*/
+import net.minecraft.util.profiling.Profiler;
+import net.minecraft.util.profiling.Zone;
 import net.minecraft.world.DifficultyInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.MobCategory;
@@ -103,74 +105,90 @@ public class Variables {
         facing = entity == null ? null : entity.getDirection();
         vel = entity == null ? null : entity.getKnownSpeed();
 
-        level = minecraft.level == null ? null : Objects.requireNonNullElse(minecraft.getSingleplayerServer() == null ? null : minecraft.getSingleplayerServer().getLevel(minecraft.level.dimension()), minecraft.level);
-        serverLevel = level instanceof ServerLevel ? (ServerLevel) level : null;
+        try (Zone zone = Profiler.get().zone("world")) {
+            level = minecraft.level == null ? null : Objects.requireNonNullElse(minecraft.getSingleplayerServer() == null ? null : minecraft.getSingleplayerServer().getLevel(minecraft.level.dimension()), minecraft.level);
+            serverLevel = level instanceof ServerLevel ? (ServerLevel) level : null;
+            ChunkPos newChunkPos = entity == null || minecraft.level == null ? null : ChunkPos.containing(blockPos);
+            if (!Objects.equals(chunkPos, newChunkPos)) {
+                chunkPos = newChunkPos;
+                clientChunk = null;
+                serverChunkFuture = null;
+                serverChunk = null;
+            }
+            if (clientChunk == null && chunkPos != null) {
+                clientChunk = minecraft.level.getChunk(chunkPos.x(), chunkPos.z());
+            }
+            if (serverChunkFuture == null && chunkPos != null && serverLevel != null) {
+                serverChunkFuture = serverLevel.getChunkSource().getChunkFuture(chunkPos.x(), chunkPos.z(), ChunkStatus.FULL, false).thenApply(chunkResult -> (LevelChunk) chunkResult.orElse(null));
+            }
+            serverChunk = serverChunkFuture == null ? null : serverChunkFuture.getNow(null);
+        }
 
-        ChunkPos newChunkPos = entity == null || minecraft.level == null ? null : ChunkPos.containing(blockPos);
-        if (!Objects.equals(chunkPos, newChunkPos)) {
-            chunkPos = newChunkPos;
-            clientChunk = null;
-            serverChunkFuture = null;
-            serverChunk = null;
-        }
-        if (clientChunk == null && chunkPos != null) {
-            clientChunk = minecraft.level.getChunk(chunkPos.x(), chunkPos.z());
-        }
-        if (serverChunkFuture == null && chunkPos != null && serverLevel != null) {
-            serverChunkFuture = serverLevel.getChunkSource().getChunkFuture(chunkPos.x(), chunkPos.z(), ChunkStatus.FULL, false).thenApply(chunkResult -> (LevelChunk) chunkResult.orElse(null));
-        }
-        serverChunk = serverChunkFuture == null ? null : serverChunkFuture.getNow(null);
-
-        serverEntities.clear();
-        if (serverLevel != null) {
-            for (String string : serverLevel.entityManager.gatherStats().split(",")) {
-                try {
-                    serverEntities.add(Integer.parseInt(string));
-                } catch (Throwable error) {
-                    serverEntities.add(null);
+        try (Zone zone = Profiler.get().zone("entities")) {
+            serverEntities.clear();
+            if (serverLevel != null) {
+                for (String string : serverLevel.entityManager.gatherStats().split(",")) {
+                    try {
+                        serverEntities.add(Integer.parseInt(string));
+                    } catch (Throwable error) {
+                        serverEntities.add(null);
+                    }
                 }
             }
         }
 
-        particlesSingleQuad = 0;
-        particlesItemPickup = 0;
-        particlesElderGuardian = 0;
-        particlesNoRender = 0;
-        for (Map.Entry<ParticleRenderType, ParticleGroup<?>> particleType : minecraft.particleEngine.particles.entrySet()) {
-            switch (particleType.getKey().shorthand()) {
-                case "SQ" -> particlesSingleQuad = particleType.getValue().size();
-                case "IP" -> particlesItemPickup = particleType.getValue().size();
-                case "EG" -> particlesElderGuardian = particleType.getValue().size();
-                case "NR" -> particlesNoRender = particleType.getValue().size();
+        try (Zone zone = Profiler.get().zone("particles")) {
+            particlesSingleQuad = 0;
+            particlesItemPickup = 0;
+            particlesElderGuardian = 0;
+            particlesNoRender = 0;
+            for (Map.Entry<ParticleRenderType, ParticleGroup<?>> particleType : minecraft.particleEngine.particles.entrySet()) {
+                switch (particleType.getKey().shorthand()) {
+                    case "SQ" -> particlesSingleQuad = particleType.getValue().size();
+                    case "IP" -> particlesItemPickup = particleType.getValue().size();
+                    case "EG" -> particlesElderGuardian = particleType.getValue().size();
+                    case "NR" -> particlesNoRender = particleType.getValue().size();
+                }
+            }
+            particlesTotal = particlesSingleQuad + particlesItemPickup + particlesElderGuardian + particlesNoRender;
+        }
+
+        try (Zone zone = Profiler.get().zone("misc")) {
+            Optional<Holder.Reference<Timeline>> optionalTimeline = level == null ? null : level.registryAccess().get(Timelines.OVERWORLD_DAY);
+            timeline = optionalTimeline == null || optionalTimeline.isEmpty() ? null : optionalTimeline.orElse(null).value();
+            time = timeline == null ? 0 : (timeline.getCurrentTicks(level.clockManager()) + 6000) % 24000;
+
+            difficultyInstance = entity == null || serverChunk == null || serverLevel == null || !serverLevel.isInsideBuildHeight(blockPos.getY()) ? null : new DifficultyInstance(serverLevel.getDifficulty(), serverLevel.getOverworldClockTime(), serverChunk.getInhabitedTime(), serverLevel.getMoonBrightness(blockPos));
+
+            minecraft.getSoundManager().getSoundCacheDebugStats(soundCacheCounter = new SoundBufferLibrary.DebugOutput.Counter());
+        }
+
+        try (Zone zone = Profiler.get().zone("hardware")) {
+            heap = memoryBean.getHeapMemoryUsage();
+            nonHeap = memoryBean.getNonHeapMemoryUsage();
+
+            if (cpu == null) {
+                cpu = /*? if <26.4-* {*//*new SystemInfo()*//*?} else {*/SystemInfoFactory.create()/*?}*/.getHardware().getProcessor();
+            }
+            if (gpu == null) {
+                gpu = RenderSystem.getDevice().getDeviceInfo();
             }
         }
-        particlesTotal = particlesSingleQuad + particlesItemPickup + particlesElderGuardian + particlesNoRender;
 
-        Optional<Holder.Reference<Timeline>> optionalTimeline = level == null ? null : level.registryAccess().get(Timelines.OVERWORLD_DAY);
-        timeline = optionalTimeline == null || optionalTimeline.isEmpty() ? null : optionalTimeline.orElse(null).value();
-        time = timeline == null ? 0 : (timeline.getCurrentTicks(level.clockManager()) + 6000) % 24000;
+        try (Zone zone = Profiler.get().zone("target")) {
+            targetBlock = entity == null || !(entity.pick(20, 0, false) instanceof BlockHitResult blockHit) ? null : blockHit;
+            targetBlockState = targetBlock == null ? null : minecraft.level.getBlockState(targetBlock.getBlockPos());
+            if (targetBlockState == null || targetBlockState.isAir()) {
+                targetBlock = null;
+                targetBlockState = null;
+            }
 
-        difficultyInstance = entity == null || serverChunk == null || serverLevel == null || !serverLevel.isInsideBuildHeight(blockPos.getY()) ? null : new DifficultyInstance(serverLevel.getDifficulty(), serverLevel.getOverworldClockTime(), serverChunk.getInhabitedTime(), serverLevel.getMoonBrightness(blockPos));
-
-        minecraft.getSoundManager().getSoundCacheDebugStats(soundCacheCounter = new SoundBufferLibrary.DebugOutput.Counter());
-
-        heap = memoryBean.getHeapMemoryUsage();
-        nonHeap = memoryBean.getNonHeapMemoryUsage();
-
-        cpu = /*? if <26.4-* {*//*new SystemInfo()*//*?} else {*/SystemInfoFactory.create()/*?}*/.getHardware().getProcessor();
-        gpu = RenderSystem.getDevice().getDeviceInfo();
-
-        targetBlock = entity == null || !(entity.pick(20, 0, false) instanceof BlockHitResult blockHit) ? null : blockHit;
-        targetBlockState = targetBlock == null ? null : level.getBlockState(targetBlock.getBlockPos());
-        if (targetBlockState == null || targetBlockState.isAir()) {
-            targetBlock = null;
-            targetBlockState = null;
-        }
-        targetFluid = entity == null || !(entity.pick(20, 0, true) instanceof BlockHitResult blockHit)  ? null : blockHit;
-        targetFluidState = targetFluid == null ? null : level.getFluidState(targetFluid.getBlockPos());
-        if (targetFluidState != null && targetFluidState.isEmpty()) {
-            targetFluid = null;
-            targetFluidState = null;
+            targetFluid = entity == null || !(entity.pick(20, 0, true) instanceof BlockHitResult blockHit) ? null : blockHit;
+            targetFluidState = targetFluid == null ? null : minecraft.level.getFluidState(targetFluid.getBlockPos());
+            if (targetFluidState != null && targetFluidState.isEmpty()) {
+                targetFluid = null;
+                targetFluidState = null;
+            }
         }
     }
 
@@ -192,9 +210,11 @@ public class Variables {
     }
 
     public static ColoredText resolve(String key, Function<Number, String> numberFormatter) {
-        try {
-            Object obj = suppliers.get(key).get();
-            return obj == null ? null : wrappers.get(key).apply(obj instanceof String string ? string : numberFormatter.apply((Number) obj));
+        try (Zone zone = Profiler.get().zone("resolve")) {
+            try (Zone zone2 = Profiler.get().zone(key)) {
+                Object obj = suppliers.get(key).get();
+                return obj == null ? null : wrappers.get(key).apply(obj instanceof String string ? string : numberFormatter.apply((Number) obj));
+            }
         } catch (Throwable error) {}
         return ColoredText.error("{" + key + "}");
     }
@@ -628,55 +648,52 @@ public class Variables {
 
         register("fps", () -> minecraft.getFps());
         register("fps.max", () -> {
+            int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
             GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);
             if (presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED) {
                 VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
                 int maxVSyncFps = activeMode == null ? 0 : /*? if >26.3-* {*/(int)/*?}*/ activeMode.getRefreshRate();
-                int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
                 if (maxVSyncFps < framerateLimit || framerateLimit == 260) {
                     return maxVSyncFps;
                 }
             }
-            int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
             return framerateLimit == 260 ? "∞" : String.valueOf(framerateLimit);
         });
         register("fps.max.named", () -> {
+            int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
             GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);
             if (presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED) {
                 VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
                 int maxVSyncFps = activeMode == null ? 0 : /*? if >26.3-* {*/(int)/*?}*/ activeMode.getRefreshRate();
-                int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
                 if (maxVSyncFps < framerateLimit || framerateLimit == 260) {
                     return maxVSyncFps;
                 }
             }
-            int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
             return framerateLimit == 260 ? "inf" : String.valueOf(framerateLimit);
         });
         register("fps.max.optional", () -> {
+            int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
             GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);
             if (presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED) {
                 VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
                 int maxVSyncFps = activeMode == null ? 0 : /*? if >26.3-* {*/(int)/*?}*/ activeMode.getRefreshRate();
-                int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
                 if (maxVSyncFps < framerateLimit || framerateLimit == 260) {
                     return maxVSyncFps;
                 }
             }
-            int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
             return framerateLimit == 260 ? null : String.valueOf(framerateLimit);
         });
         register("fps.settings-max", () -> {
             int maxFps = minecraft.getFramerateLimitTracker().getFramerateLimit();
-            return maxFps == 260 ? "∞" : String.valueOf(maxFps);
+            return maxFps == 260 ? "∞" : maxFps;
         });
         register("fps.settings-max.named", () -> {
             int maxFps = minecraft.getFramerateLimitTracker().getFramerateLimit();
-            return maxFps == 260 ? "inf" : String.valueOf(maxFps);
+            return maxFps == 260 ? "inf" : maxFps;
         });
         register("fps.settings-max.optional", () -> {
             int maxFps = minecraft.getFramerateLimitTracker().getFramerateLimit();
-            return maxFps == 260 ? null : String.valueOf(maxFps);
+            return maxFps == 260 ? null : maxFps;
         });
         register("fps.screen", () -> {
             VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
