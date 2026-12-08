@@ -26,14 +26,14 @@
 - [Mod Menu](https://modrinth.com/mod/modmenu)
 
 ## Building
-### `./fetch`
-Pull the latest built version of Frosty Lib if it is placed in the same folder as Custom Debug Screen.
-
 ### `./build`
-Run `./fetch` and build for all supported versions. Places mod-jars in `out/`.
+Build for all supported versions. Places mod-jars in `out/`.
 
 ### `./run [<version>]`
-Run `./fetch` and build and start a client running the given Minecraft version, or to the default version if none is provided.
+Build and start a client running the given Minecraft version, or to the default version if none is provided.
 
 ### `./ver [<version>]`
 Switches to the given Minecraft version, or to the default version if none is provided. The default version should be selected when commiting to git.
+
+### `./fetch`
+Pull the latest built version of Frosty Lib if it is placed in the same folder as Custom Debug Screen.

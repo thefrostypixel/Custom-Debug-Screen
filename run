@@ -1,11 +1,6 @@
 #!/bin/sh
 set -euo pipefail
 cd "$(dirname "$0")" || exit
-if [[ -d ../Frosty-Lib/out ]]; then
-    rm -rf libs/frosty-lib
-    mkdir -p libs/frosty-lib
-    cp -rf ../Frosty-Lib/out/* libs/frosty-lib/
-fi
 if [[ -n "${1:-}" ]]; then
     ver="$1"
 else
