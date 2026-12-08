@@ -4,4 +4,4 @@ plugins {
 
 layout.buildDirectory = file(".gradle/build")
 
-stonecutter.active "26.4-rc-1"
+stonecutter.active "26.4"
