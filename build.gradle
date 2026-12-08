@@ -79,6 +79,12 @@ processResources {
 
 loom {
     accessWidenerPath = stonecutter.process(rootProject.file("src/main/resources/customDebugScreen.accessWidener"), "build/customDebugScreen.accessWidener")
+
+    runs {
+        client {
+            programArgs("--version", options.minecraft.use)
+        }
+    }
 }
 
 sourceSets {
