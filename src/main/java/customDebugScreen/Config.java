@@ -1,41 +1,41 @@
 package customDebugScreen;
 
 import frostyLib.util.SavedConfig;
-import frostyLib.widget.CycleButtonWidget;
+import frostyLib.util.TranslationPath;
 
 import java.util.*;
 
 @SavedConfig.Path("Custom-Debug-Screen.json")
 public class Config {
-    @CycleButtonWidget.Cyclable.TranslationPath("customDebugScreen.alignment")
-    public enum Alignment implements CycleButtonWidget.Cyclable {
+    @TranslationPath("customDebugScreen.alignment")
+    public enum Alignment {
         Grouped, Individual
     }
     public static Alignment alignment;
 
-    @CycleButtonWidget.Cyclable.TranslationPath("customDebugScreen.groupedBackgrounds")
-    public enum GroupedBackgrounds implements CycleButtonWidget.Cyclable {
+    @TranslationPath("customDebugScreen.groupedBackgrounds")
+    public enum GroupedBackgrounds {
         Grouped, None
     }
     public static GroupedBackgrounds groupedBackgrounds;
 
-    @CycleButtonWidget.Cyclable.TranslationPath("customDebugScreen.individualBackgrounds")
-    public enum IndividualBackgrounds implements CycleButtonWidget.Cyclable {
+    @TranslationPath("customDebugScreen.individualBackgrounds")
+    public enum IndividualBackgrounds {
         Grouped, Individual, None
     }
     public static IndividualBackgrounds individualBackgrounds;
 
-    @CycleButtonWidget.Cyclable.TranslationPath("customDebugScreen.redistribution")
-    public enum Redistribution implements CycleButtonWidget.Cyclable {
+    @TranslationPath("customDebugScreen.redistribution")
+    public enum Redistribution {
         Balance, WhenOverflowing, Never
     }
     public static Redistribution redistribution;
 
-    public static CycleButtonWidget.Togglable titles;
+    public static boolean titles;
 
-    public static CycleButtonWidget.Togglable coloredLines;
+    public static boolean coloredLines;
 
-    public static CycleButtonWidget.Togglable coloredBooleans;
+    public static boolean coloredBooleans;
 
     public static int scale = 0;
 

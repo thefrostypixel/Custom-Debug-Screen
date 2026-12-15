@@ -46,10 +46,10 @@ public class Presets {
             Config.alignment = Config.Alignment.Grouped;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Grouped;
-            Config.coloredLines = CycleButtonWidget.Togglable.On;
+            Config.coloredLines = true;
             Config.redistribution = Config.Redistribution.WhenOverflowing;
-            Config.titles = CycleButtonWidget.Togglable.On;
-            Config.coloredBooleans = CycleButtonWidget.Togglable.Off;
+            Config.titles = true;
+            Config.coloredBooleans = false;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("summary"),
@@ -69,10 +69,10 @@ public class Presets {
             Config.alignment = Config.Alignment.Grouped;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = CycleButtonWidget.Togglable.On;
+            Config.coloredLines = true;
             Config.redistribution = Config.Redistribution.WhenOverflowing;
-            Config.titles = CycleButtonWidget.Togglable.On;
-            Config.coloredBooleans = CycleButtonWidget.Togglable.On;
+            Config.titles = true;
+            Config.coloredBooleans = true;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS"),
@@ -94,10 +94,10 @@ public class Presets {
             Config.alignment = Config.Alignment.Grouped;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = CycleButtonWidget.Togglable.On;
+            Config.coloredLines = true;
             Config.redistribution = Config.Redistribution.WhenOverflowing;
-            Config.titles = CycleButtonWidget.Togglable.On;
-            Config.coloredBooleans = CycleButtonWidget.Togglable.On;
+            Config.titles = true;
+            Config.coloredBooleans = true;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS").pinned(true),
@@ -117,10 +117,10 @@ public class Presets {
             Config.alignment = Config.Alignment.Individual;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = CycleButtonWidget.Togglable.Off;
+            Config.coloredLines = false;
             Config.redistribution = Config.Redistribution.Never;
-            Config.titles = CycleButtonWidget.Togglable.Off;
-            Config.coloredBooleans = CycleButtonWidget.Togglable.On;
+            Config.titles = false;
+            Config.coloredBooleans = true;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS"),
@@ -142,10 +142,10 @@ public class Presets {
             Config.alignment = Config.Alignment.Individual;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = CycleButtonWidget.Togglable.Off;
+            Config.coloredLines = false;
             Config.redistribution = Config.Redistribution.Never;
-            Config.titles = CycleButtonWidget.Togglable.Off;
-            Config.coloredBooleans = CycleButtonWidget.Togglable.On;
+            Config.titles = false;
+            Config.coloredBooleans = true;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS").pinned(true),

@@ -36,8 +36,8 @@ def options = [
         range: "*",
     ],
     frostyLib: [
-        use: "1.5.0",
-        range: ">=1.5.0",
+        use: "1.6.0",
+        range: ">=1.6.0",
     ],
     modmenu: [
         use: mapVersion(

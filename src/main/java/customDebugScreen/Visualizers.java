@@ -1,10 +1,10 @@
 package customDebugScreen;
 
-import frostyLib.widget.CycleButtonWidget;
+import frostyLib.util.TranslationPath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
-import net.minecraft.resources.Identifier;
+/*? if <26.4-* {*/import net.minecraft.resources.Identifier;/*?}*/
 import net.minecraft.resources.ResourceKey;
 
 import java.util.*;
@@ -62,8 +62,8 @@ public class Visualizers {
         return toKeys.get(visualizer);
     }
 
-    @CycleButtonWidget.Cyclable.TranslationPath("customDebugScreen.visualizerVisibility")
-    public enum Visibility implements CycleButtonWidget.Cyclable {
+    @TranslationPath("customDebugScreen.visualizerVisibility")
+    public enum Visibility {
         Off, InOverlay, Always
     }
 

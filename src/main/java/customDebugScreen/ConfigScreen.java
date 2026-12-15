@@ -1,15 +1,12 @@
 package customDebugScreen;
 
 import frostyLib.option.*;
-import frostyLib.widget.ButtonWidget;
-import frostyLib.widget.ColorWidget;
-import frostyLib.widget.CycleButtonWidget;
-import frostyLib.widget.TextInputWidget;
+import frostyLib.util.TranslationPath;
+import frostyLib.widget.*;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 
 import java.util.*;
 import java.util.stream.IntStream;
@@ -95,9 +92,9 @@ public class ConfigScreen extends TabbedOptionListScreen {
         appearance.options.add(new LabeledOption()
             .translatableLabel("customDebugScreen.scale")
             .translatableDescription("customDebugScreen.scale.description")
-            .add(CycleButtonWidget.ofSelected(IntStream.range(0, Minecraft.getInstance().getWindow().getGuiScale()).boxed().toArray(Integer[]::new), Minecraft.getInstance().getWindow().getGuiScale() < Config.scale + 1 ? 0 : Config.scale)
+            .add(SliderWidget.ofSelected(IntStream.range(1, Minecraft.getInstance().getWindow().getGuiScale() + 1).map(scale -> scale < Minecraft.getInstance().getWindow().getGuiScale() ? scale : 0).boxed().toArray(Integer[]::new), Minecraft.getInstance().getWindow().getGuiScale() < Config.scale + 1 ? 0 : Config.scale)
                 .text(selected -> 0 < selected ? Component.literal(selected.toString()) : Component.translatable("customDebugScreen.scale.unchanged"))
-                .onCycle(selected -> Config.scale = selected)
+                .onSlide(selected -> Config.scale = selected)
             )
         );
 
@@ -139,17 +136,8 @@ public class ConfigScreen extends TabbedOptionListScreen {
         init();
     }
 
-    private static class Scale implements CycleButtonWidget.Cyclable {
-        int scale;
-        MutableComponent text;
-
-        @Override public MutableComponent text() {
-            return text;
-        }
-    }
-
-    @CycleButtonWidget.Cyclable.TranslationPath("customDebugScreen.entry")
-    public enum ContentType implements CycleButtonWidget.Cyclable {
+    @TranslationPath("customDebugScreen.entry")
+    public enum ContentType {
         Plain, Named, Generator, Renderer
     }
 

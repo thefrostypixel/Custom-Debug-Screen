@@ -23,7 +23,7 @@ public class ColoredText {
         return text == null ? null : new ColoredText(text, 0xFFFF0201);
     }
     public static ColoredText bool(Boolean bool) {
-        return bool == null ? null : Config.coloredBooleans.bool ? new ColoredText(Boolean.toString(bool), bool ? 0xFF00FF00 : 0xFFFF0201) : bright(Boolean.toString(bool));
+        return bool == null ? null : Config.coloredBooleans ? new ColoredText(Boolean.toString(bool), bool ? 0xFF00FF00 : 0xFFFF0201) : bright(Boolean.toString(bool));
     }
 
     public Component component() {

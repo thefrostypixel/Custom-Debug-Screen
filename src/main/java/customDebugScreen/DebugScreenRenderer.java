@@ -104,7 +104,7 @@ public class DebugScreenRenderer {
 
             font = Minecraft.getInstance().font;
 
-            titleWidth = Config.titles.bool ? font.width(group.title) : 0;
+            titleWidth = Config.titles ? font.width(group.title) : 0;
 
             width = titleWidth + 5;
             height = titleWidth > 0 ? font.lineHeight : 0;
@@ -156,7 +156,7 @@ public class DebugScreenRenderer {
 
             boolean isLeft = side == DebugGroup.Side.Left;
 
-            if (Config.coloredLines.bool) {
+            if (Config.coloredLines) {
                 int x = isLeft ? 0 : scaledScreenWidth - 1;
                 graphics.fill(x, y, x + 1, y + height, group.color);
             }
