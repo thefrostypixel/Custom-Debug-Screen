@@ -1,7 +1,5 @@
 package customDebugScreen;
 
-import frostyLib.widget.CycleButtonWidget;
-
 import java.util.*;
 
 public class Presets {
@@ -50,6 +48,7 @@ public class Presets {
             Config.redistribution = Config.Redistribution.WhenOverflowing;
             Config.titles = true;
             Config.coloredBooleans = false;
+            Config.messages = Config.Messages.Reduced;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("summary"),
@@ -73,6 +72,7 @@ public class Presets {
             Config.redistribution = Config.Redistribution.WhenOverflowing;
             Config.titles = true;
             Config.coloredBooleans = true;
+            Config.messages = Config.Messages.Default;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS"),
@@ -98,6 +98,7 @@ public class Presets {
             Config.redistribution = Config.Redistribution.WhenOverflowing;
             Config.titles = true;
             Config.coloredBooleans = true;
+            Config.messages = Config.Messages.Default;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS").pinned(true),
@@ -121,6 +122,7 @@ public class Presets {
             Config.redistribution = Config.Redistribution.Never;
             Config.titles = false;
             Config.coloredBooleans = true;
+            Config.messages = Config.Messages.Default;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS"),
@@ -146,6 +148,7 @@ public class Presets {
             Config.redistribution = Config.Redistribution.Never;
             Config.titles = false;
             Config.coloredBooleans = true;
+            Config.messages = Config.Messages.Default;
         }, () -> {
             Config.left = new ArrayList<>(List.of(
                 Templates.get("vanillaFPS").pinned(true),

@@ -39,6 +39,18 @@ public class Config {
 
     public static int scale = 0;
 
+    @TranslationPath("customDebugScreen.messages")
+    public enum Messages {
+        Default(true), Reduced(false);
+
+        Messages(boolean showDefault) {
+            this.showDefault = showDefault;
+        }
+
+        public final boolean showDefault;
+    }
+    public static Messages messages;
+
     public static List<DebugGroup> left;
     public static List<DebugGroup> right;
 

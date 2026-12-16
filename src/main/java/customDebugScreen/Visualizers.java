@@ -4,7 +4,7 @@ import frostyLib.util.TranslationPath;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
-/*? if <26.4-* {*/import net.minecraft.resources.Identifier;/*?}*/
+/*? if <26.4-* {*//*import net.minecraft.resources.Identifier;*//*?}*/
 import net.minecraft.resources.ResourceKey;
 
 import java.util.*;
@@ -12,8 +12,8 @@ import java.util.*;
 public class Visualizers {
     public static final List<String> visualizers = new ArrayList<>();
     private static final Map<String, List<String>> incompatibilities = new HashMap<>();
-    private static final Map</*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/, String> fromKeys = new LinkedHashMap<>();
-    private static final Map<String, /*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/> toKeys = new LinkedHashMap<>();
+    private static final Map</*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/, String> keys = new LinkedHashMap<>();
+    public static long version = 0;
 
     public static void register(String visualizer, String... incompatibilities) {
         visualizers.add(visualizer);
@@ -26,8 +26,7 @@ public class Visualizers {
     }
     public static void register(String visualizer, /*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/ key, String... incompatibilities) {
         register(visualizer, incompatibilities);
-        fromKeys.put(key, visualizer);
-        toKeys.put(visualizer, key);
+        keys.put(key, visualizer);
     }
 
     public static void set(String visualizer, Visibility visibility) {
@@ -40,6 +39,7 @@ public class Visualizers {
         if (Minecraft.getInstance().gui != null && Minecraft.getInstance().gui.screen() instanceof ConfigScreen screen) {
             screen.update();
         }
+        version++;
     }
 
     public static Visibility get(String visualizer) {
@@ -56,10 +56,7 @@ public class Visualizers {
     }
 
     public static String of(/*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/ key) {
-        return fromKeys.get(key);
-    }
-    public static /*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/ key(String visualizer) {
-        return toKeys.get(visualizer);
+        return keys.get(key);
     }
 
     @TranslationPath("customDebugScreen.visualizerVisibility")

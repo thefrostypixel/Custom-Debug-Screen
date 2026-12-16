@@ -97,6 +97,14 @@ public class ConfigScreen extends TabbedOptionListScreen {
                 .onSlide(selected -> Config.scale = selected)
             )
         );
+        appearance.options.add(new LabeledOption()
+            .translatableLabel("customDebugScreen.messages")
+            .translatableDescription("customDebugScreen.messages.description")
+            .add(CycleButtonWidget
+                .ofSelected(Config.messages)
+                .onCycle(selected -> Config.messages = selected)
+            )
+        );
 
         Tab entries = trailingTab().translatableLabel("customDebugScreen.entries");
         entries.options.add(new DebugSideOptions(DebugGroup.Side.Left).sideGroup);

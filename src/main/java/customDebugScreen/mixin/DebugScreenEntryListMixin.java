@@ -14,27 +14,11 @@ import java.util.Collection;
 
 @Mixin(DebugScreenEntryList.class)
 public class DebugScreenEntryListMixin {
-    @Inject(method = "getStatus", at = @At("HEAD"), cancellable = true) public void onGetStatus(/*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/ location, CallbackInfoReturnable<DebugScreenEntryStatus> cir) {
-        cir.setReturnValue(switch (Visualizers.get(Visualizers.of(location))) {
-            case Visualizers.Visibility.Off -> DebugScreenEntryStatus.NEVER;
-            case Visualizers.Visibility.InOverlay -> DebugScreenEntryStatus.IN_OVERLAY;
-            case Visualizers.Visibility.Always -> DebugScreenEntryStatus.ALWAYS_ON;
-        });
-    }
-
-    @Inject(method = "toggleStatus", at = @At("HEAD"), cancellable = true) public void onToggleStatus(/*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/ location, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(Visualizers.toggle(Visualizers.of(location)));
-    }
-
-    @Inject(method = "isCurrentlyEnabled", at = @At("HEAD"), cancellable = true) public void onIsCurrentlyEnabled(/*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/ location, CallbackInfoReturnable<Boolean> cir) {
+    @Inject(method = "isCurrentlyEnabled", at = @At("HEAD"), cancellable = true) public void isCurrentlyEnabled(/*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/ location, CallbackInfoReturnable<Boolean> cir) {
         cir.setReturnValue(Visualizers.visible(Visualizers.of(location)));
     }
 
-    @Inject(method = "getCurrentlyEnabled", at = @At("HEAD"), cancellable = true) public void onGetCurrentlyEnabled(CallbackInfoReturnable<Collection</*? if <26.4-* {*//*Identifier*//*?} else {*/ResourceKey<DebugScreenEntry>/*?}*/>> cir) {
-        cir.setReturnValue(Visualizers.visualizers.stream().filter(Visualizers::visible).map(Visualizers::key).toList());
-    }
-
-    @Inject(method = "getCurrentlyEnabledVersion", at = @At("HEAD"), cancellable = true) public void onGetCurrentlyEnabledVersion(CallbackInfoReturnable<Long> cir) {
-        cir.setReturnValue(System.currentTimeMillis());
+    @Inject(method = "getCurrentlyEnabledVersion", at = @At("HEAD"), cancellable = true) public void getCurrentlyEnabledVersion(CallbackInfoReturnable<Long> cir) {
+        cir.setReturnValue(Visualizers.version);
     }
 }

@@ -40,6 +40,11 @@
     "customDebugScreen.scale.description": "Scale of the debug screen.",
     "customDebugScreen.scale.unchanged": "Unchanged",
 
+    "customDebugScreen.messages": "Messages",
+    "customDebugScreen.messages.description": "Which debug keys should show messages in chat.\n- Default: Show all vanilla debug messages.\n- Reduced: Only show warnings and errors.",
+    "customDebugScreen.messages.default": "Default",
+    "customDebugScreen.messages.reduced": "Reduced",
+
 
 
     "customDebugScreen.entries": "Entries",
