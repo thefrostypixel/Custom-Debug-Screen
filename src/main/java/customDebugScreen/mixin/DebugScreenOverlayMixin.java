@@ -51,7 +51,7 @@ public abstract class DebugScreenOverlayMixin {
 
         minecraft.options.advancedItemTooltips = Visualizers.visible("advancedTooltips");
 
-        if (!minecraft.isGameLoadFinished() || minecraft.gui.hud.isHidden() && minecraft.gui.screen() == null) {
+        if (!minecraft.isGameLoadFinished() || minecraft./*? if <26.2-* {*//*options.hideGui*//*?} else {*/gui.hud.isHidden()/*?}*/ && minecraft./*? if <26.2-* {*//*screen*//*?} else {*/gui.screen()/*?}*/ == null) {
             return;
         }
 

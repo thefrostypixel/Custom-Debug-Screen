@@ -75,6 +75,14 @@ processResources {
     filesMatching("fabric.mod.json") {
         expand(options)
     }
+    exclude("**/*.json5")
+    inputs.files(fileTree(dir: rootProject.file("src/main/resources"), include: "**/*.json5"))
+    doLast {
+        fileTree(dir: rootProject.file("src/main/resources"), include: "**/*.json5").each { File json5File ->
+            def jsonFile = "build/resources/main/${rootProject.file("src/main/resources").toPath().relativize(json5File.toPath()).toString().replace("\\", "/").replaceAll(/\.json5$/, ".json")}"
+            file(jsonFile).text = file(stonecutter.process(json5File, jsonFile)).text.replaceAll(/("(?:[^"\\]|\\[\s\S])*"|'(?:[^'\\]|\\[\s\S])*')|\/\*[\s\S]*?\*\/|\/\/[^\n]*/) {match, string -> string ?: ""}
+        }
+    }
 }
 
 loom {

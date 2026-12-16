@@ -583,13 +583,13 @@
 
     "customDebugScreen.variable.rendering.distance": "Viewing distance",
 
-    "customDebugScreen.variable.rendering.backend": "Rendering backend (OpenGL or Vulkan)",
+    "customDebugScreen.variable.rendering.backend": /*? if <26.2-* {*//*"Rendering backend (OpenGL)"*//*?} else {*/"Rendering backend (OpenGL or Vulkan)"/*?}*/,
     "customDebugScreen.variable.rendering.driver": "Rendering driver",
     "customDebugScreen.variable.rendering.dxgi": "DXGI (on or off)",
     "customDebugScreen.variable.rendering.dxgi.cap": "Capitalized DXGI (On or Off)",
 
-    "customDebugScreen.variable.rendering.presentation-mode": "Rendering presentation mode (intermediate, mailbox, fifo, or fifo relaxed)",
-    "customDebugScreen.variable.rendering.presentation-mode.cap": "Capitalized rendering presentation mode (Intermediate, Mailbox, FIFO, or FIFO relaxed)",
+    "customDebugScreen.variable.rendering.presentation-mode": /*? if <26.2-* {*//*"Rendering presentation mode (immediate or vsync)"*//*?} else {*/"Rendering presentation mode (immediate, mailbox, fifo, or fifo relaxed)"/*?}*/,
+    "customDebugScreen.variable.rendering.presentation-mode.cap": /*? if <26.2-* {*//*"Capitalized rendering presentation mode (Immediate or VSync)"*//*?} else {*/"Capitalized rendering presentation mode (Immediate, Mailbox, FIFO, or FIFO relaxed)"/*?}*/,
 
     "customDebugScreen.variable.rendering.chunks.rendered": "Rendered chunks",
     "customDebugScreen.variable.rendering.chunks.total": "Total chunks",

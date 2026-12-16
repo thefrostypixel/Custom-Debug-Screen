@@ -36,7 +36,7 @@ public class Visualizers {
                 Config.visualizers.put(incompatibility, Visibility.Off);
             }
         }
-        if (Minecraft.getInstance().gui != null && Minecraft.getInstance().gui.screen() instanceof ConfigScreen screen) {
+        if (Minecraft.getInstance().gui != null && Minecraft.getInstance()./*? if <26.2-* {*//*screen*//*?} else {*/gui.screen()/*?}*/ instanceof ConfigScreen screen) {
             screen.update();
         }
         version++;

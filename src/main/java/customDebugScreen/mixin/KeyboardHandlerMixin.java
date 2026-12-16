@@ -38,9 +38,11 @@ public class KeyboardHandlerMixin {
 
     @Shadow private void debugFeedbackEnabledStatus(String prefix, boolean isEnabled) {}
     @Shadow private void debugFeedbackComponent(Component component) {}
-    @Shadow private void debugFeedbackTranslated(String pattern) {}
+    @Shadow private void debugFeedbackTranslated(String pattern/*? if <26.2-* {*//*, Object... args*//*?}*/) {}
     @Shadow private void debugFeedback(String message) {}
-    
+
+    /*? if <26.2-* {*//*@Shadow private void showDebugChat(final Component message) {}*//*?}*/
+
     @Shadow private void copyRecreateCommand(boolean addNbt, boolean pullFromServer) {}
     @Shadow public void setClipboard(String clipboard) {}
 
@@ -78,12 +80,12 @@ public class KeyboardHandlerMixin {
         }
         else if (SharedConstants.DEBUG_HOTKEYS && event./*? if <26.3-* {*//*key() == 85*//*?} else {*/shortcutKey() == 117/*?}*/) {
             if (event.hasShiftDown()) {
-                minecraft.gameRenderer.mainCamera().killFrustum();
+                minecraft.gameRenderer./*? if <26.2-* {*//*getMainCamera*//*?} else {*/mainCamera/*?}*/().killFrustum();
                 if (Config.messages.showDefault) {
                     debugFeedback("Killed frustum");
                 }
             } else {
-                minecraft.gameRenderer.mainCamera().captureFrustum();
+                minecraft.gameRenderer./*? if <26.2-* {*//*getMainCamera*//*?} else {*/mainCamera/*?}*/().captureFrustum();
                 if (Config.messages.showDefault) {
                     debugFeedback("Captured frustum");
                 }
@@ -112,7 +114,7 @@ public class KeyboardHandlerMixin {
             FeatureCountTracker.clearCounts();
         }
         else if (minecraft.options.keyDebugReloadChunk.matches(event)) {
-            minecraft.levelExtractor.allChanged();
+            minecraft./*? if <26.2-* {*//*levelRenderer*//*?} else {*/levelExtractor/*?}*/.allChanged();
             if (Config.messages.showDefault) {
                 debugFeedbackTranslated("debug.reload_chunks.message");
             }
@@ -124,7 +126,7 @@ public class KeyboardHandlerMixin {
             }
         }
         else if (minecraft.options.keyDebugClearChat.matches(event)) {
-            minecraft.gui.hud.getChat().clearMessages(false);
+            minecraft.gui./*? if >26.2-* {*/hud./*?}*/getChat().clearMessages(false);
         }
         else if (minecraft.options.keyDebugShowChunkBorders.matches(event)) {
             Visualizers.toggle("chunkBorders");
@@ -143,7 +145,7 @@ public class KeyboardHandlerMixin {
                 copyRecreateCommand(minecraft.player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER), !event.hasShiftDown());
             }
         }
-        else if (minecraft.options.keyDebugSpectate.matches(event) && minecraft.level != null && minecraft.gui.screen() == null) {
+        else if (minecraft.options.keyDebugSpectate.matches(event) && minecraft.level != null && minecraft./*? if <26.2-* {*//*screen*//*?} else {*/gui.screen()/*?}*/ == null) {
             if (minecraft.canSwitchGameMode() && GameModeCommand.PERMISSION_CHECK.check(minecraft.player.permissions())) {
                 if (minecraft.player.isSpectator()) {
                     minecraft.player.connection.send(new ServerboundChangeGameModePacket(MoreObjects.firstNonNull(minecraft.gameMode.getPreviousPlayerMode(), GameType.CREATIVE)));
@@ -154,18 +156,18 @@ public class KeyboardHandlerMixin {
                 debugFeedbackTranslated("debug.creative_spectator.error");
             }
         }
-        else if (minecraft.options.keyDebugSwitchGameMode.matches(event) && minecraft.level != null && minecraft.gui.screen() == null) {
+        else if (minecraft.options.keyDebugSwitchGameMode.matches(event) && minecraft.level != null && minecraft./*? if <26.2-* {*//*screen*//*?} else {*/gui.screen()/*?}*/ == null) {
             if (minecraft.canSwitchGameMode() && GameModeCommand.PERMISSION_CHECK.check(minecraft.player.permissions())) {
-                minecraft.gui.setScreen(new GameModeSwitcherScreen());
+                minecraft./*? if >26.2-* {*/gui./*?}*/setScreen(new GameModeSwitcherScreen());
             } else {
                 debugFeedbackTranslated("debug.gamemodes.error");
             }
         }
         else if (minecraft.options.keyDebugDebugOptions.matches(event)) {
-            if (minecraft.gui.screen() instanceof ConfigScreen) {
-                minecraft.gui.screen().onClose();
+            if (minecraft./*? if <26.2-* {*//*screen*//*?} else {*/gui.screen()/*?}*/ instanceof ConfigScreen) {
+                minecraft./*? if <26.2-* {*//*screen*//*?} else {*/gui.screen()/*?}*/.onClose();
             } else if (minecraft.canInterruptScreen()) {
-                minecraft.gui.setScreen(new ConfigScreen(minecraft.gui.screen()));
+                minecraft./*? if >26.2-* {*/gui./*?}*/setScreen(new ConfigScreen(minecraft./*? if <26.2-* {*//*screen*//*?} else {*/gui.screen()/*?}*/));
             }
         }
         /*? if >26.4-* {*/else if (minecraft.options.keyDebugEnvironmentAttributeOptions.matches(event) && minecraft.canUseRestrictedDebugFeatures() && !minecraft.showOnlyReducedInfo()) {
@@ -211,7 +213,7 @@ public class KeyboardHandlerMixin {
             if (Config.messages.showDefault) {
                 debugFeedbackTranslated("debug.version.header");
             }
-            VersionCommand.dumpVersion(minecraft::showDebugChat);
+            VersionCommand.dumpVersion(/*? if <26.2-* {*//*this*//*?} else {*/minecraft/*?}*/::showDebugChat);
         }
         else if (minecraft.options.keyDebugPofilingChart.matches(event)) {
             Visualizers.toggle("profiler");

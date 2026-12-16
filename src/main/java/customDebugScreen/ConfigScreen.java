@@ -128,7 +128,7 @@ public class ConfigScreen extends TabbedOptionListScreen {
             documentation.options.add(new LabeledOption().translatableLabel("customDebugScreen.variable." + variable));
         }
 
-        leadingButton(new ButtonWidget().translatableLabel("customDebugScreen.presets.loadPreset").onPress(() -> minecraft.gui.setScreen(new PresetScreen(this))));
+        leadingButton(new ButtonWidget().translatableLabel("customDebugScreen.presets.loadPreset").onPress(() -> minecraft./*? if >26.2-* {*/gui./*?}*/setScreen(new PresetScreen(this))));
 
         update();
     }
@@ -174,7 +174,7 @@ public class ConfigScreen extends TabbedOptionListScreen {
                 side.groups.get().add(new DebugGroup());
                 new DebugGroupOptions(side, side.groups.get().getLast());
                 updateMoveButtons();
-            })).add(new ButtonWidget().translatableLabel("customDebugScreen.group.add.template").onPress(() -> minecraft.gui.setScreen(new TemplateScreen(ConfigScreen.this, side)))));
+            })).add(new ButtonWidget().translatableLabel("customDebugScreen.group.add.template").onPress(() -> minecraft./*? if >26.2-* {*/gui./*?}*/setScreen(new TemplateScreen(ConfigScreen.this, side)))));
         }
     }
 

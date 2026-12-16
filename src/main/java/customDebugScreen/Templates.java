@@ -179,8 +179,8 @@ public class Templates {
             .named("Display", "{window.width}x{window.height} ({gpu.vendor.caps})")
             .named("Window", "{window.width.points}x{window.height.points} ({screen.density#2}x pixel density)")
             /*? if >26.4-* {*/.named("DXGI", "{rendering.dxgi.cap}")/*?}*/
-            .plain("{gpu.name}[ ({gpu.type.short})]")
-            .plain("{rendering.backend} {rendering.driver}")
+            /*? if <26.2-* {*//*.plain("{rendering.backend}")*//*?} else {*/.plain("{gpu.name}[ ({gpu.type.short})]")
+            .plain("{rendering.backend} {rendering.driver}")/*?}*/
         );
         register("vanillaLookingAtBlock", new DebugGroup("Looking At Block", 0xFFBB27F6)
             .named("Coordinates", "{target.block.x}, {target.block.y}, {target.block.z}")

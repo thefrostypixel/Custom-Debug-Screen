@@ -5,7 +5,7 @@ import com.mojang./*? if <26.3-* {*//*blaze3d*//*?} else {*/renderpearl.api/*?}*
 import it.unimi.dsi.fastutil.longs.LongCollection;
 import it.unimi.dsi.fastutil.longs.LongOpenHashSet;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.RotatingSectionStorage;
+/*? if >26.2-* {*/import net.minecraft.client.RotatingSectionStorage;/*?}*/
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.renderer.chunk.SectionRenderDispatcher;
@@ -56,7 +56,7 @@ public class Renderers {
             }
             return null;
         }, (graphics, x, y, size) -> LevelLoadingScreen.extractChunksForRendering(graphics, x + size.width / 2, y + size.height / 2, 3, 2, ((ChunkLoadStatusSize) size).statusView/*? if >26.4-* {*/, true/*?}*/));
-        register("chunkRendering", () -> {
+        /*? if >26.2-* {*/register("chunkRendering", () -> {
             Minecraft minecraft = Minecraft.getInstance();
             if (minecraft.getCameraEntity() != null && minecraft.levelRenderer.viewArea() != null) {
                 return new DebugGroup.Entry.Renderer.Size(10 * minecraft.levelRenderer.viewArea().sections.radius() + 5);
@@ -92,7 +92,7 @@ public class Renderers {
                     graphics.fill(x0 + 1, y0 + 1, x0 + 4, y0 + 4, color != 0 ? color : Minecraft.getInstance().level.getChunk(centerX + chunkX, centerZ + chunkZ).isEmpty() ? 0xFFFF0000 : Minecraft.getInstance().level.getLightEngine().lightOnInColumn(SectionPos.getZeroNode(centerX + chunkX, centerZ + chunkZ)) ? 0xFF000000 : 0xFFFFCCCC);
                 }
             }
-        });
+        });/*?}*/
         register("lightmap", () -> new DebugGroup.Entry.Renderer.Size(64), (graphics, x, y, size) -> graphics.blit(Minecraft.getInstance().gameRenderer.levelLightmap(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST), x, y, x + size.width, y + size.height, 0, 1, 1, 0));
     }
 

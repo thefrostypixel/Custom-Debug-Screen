@@ -14,7 +14,7 @@ public class PresetScreen extends OptionListScreen {
                 .translatableDescription("customDebugScreen.preset." + preset + ".description")
                 .addWidget(new ButtonWidget().translatableLabel("customDebugScreen.presets.load").onPress(() -> {
                     Presets.apply(preset);
-                    minecraft.gui.setScreen(new ConfigScreen(parent.parent));
+                    minecraft./*? if >26.2-* {*/gui./*?}*/setScreen(new ConfigScreen(parent.parent));
                 }))
                 .add(new LabeledOption()
                     .translatableLabel("customDebugScreen.appearance")

@@ -1,10 +1,10 @@
 package customDebugScreen;
 
 import com.mojang.blaze3d.platform.VideoMode;
-import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang./*? if <26.3-* {*//*blaze3d.systems*//*?} else {*/renderpearl.api.device/*?}*/.DeviceInfo;
-import com.mojang./*? if <26.3-* {*//*blaze3d.systems*//*?} else {*/renderpearl.api.device/*?}*/.DeviceType;
-import com.mojang./*? if <26.3-* {*//*blaze3d.systems*//*?} else {*/renderpearl.api.device/*?}*/.GpuSurface;
+import com.mojang.blaze3d.systems.*;
+/*? if >26.3-* {*/import com.mojang.renderpearl.api.device.DeviceInfo;
+import com.mojang.renderpearl.api.device.DeviceType;
+import com.mojang.renderpearl.api.device.GpuSurface;/*?}*/
 import frostyLib.util.Keybind;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.*;
@@ -90,7 +90,7 @@ public class Variables {
     public static final DebugEntryMemory.AllocationRateCalculator allocationRateCalculator = new DebugEntryMemory.AllocationRateCalculator();
 
     public static CentralProcessor cpu;
-    public static DeviceInfo gpu;
+    public static /*? if <26.2-* {*//*GpuDevice*//*?} else {*/ DeviceInfo/*?}*/ gpu;
 
     public static BlockHitResult targetBlock;
     public static BlockState targetBlockState;
@@ -143,11 +143,14 @@ public class Variables {
             particlesElderGuardian = 0;
             particlesNoRender = 0;
             for (Map.Entry<ParticleRenderType, ParticleGroup<?>> particleType : minecraft.particleEngine.particles.entrySet()) {
-                switch (particleType.getKey().shorthand()) {
-                    case "SQ" -> particlesSingleQuad = particleType.getValue().size();
-                    case "IP" -> particlesItemPickup = particleType.getValue().size();
-                    case "EG" -> particlesElderGuardian = particleType.getValue().size();
-                    case "NR" -> particlesNoRender = particleType.getValue().size();
+                if (particleType.getKey() == ParticleRenderType.SINGLE_QUADS) {
+                    particlesSingleQuad = particleType.getValue().size();
+                } else if (particleType.getKey() == ParticleRenderType.ITEM_PICKUP) {
+                    particlesItemPickup = particleType.getValue().size();
+                } else if (particleType.getKey() == ParticleRenderType.ELDER_GUARDIANS) {
+                    particlesElderGuardian = particleType.getValue().size();
+                } else {
+                    particlesNoRender = particleType.getValue().size();
                 }
             }
             particlesTotal = particlesSingleQuad + particlesItemPickup + particlesElderGuardian + particlesNoRender;
@@ -171,7 +174,7 @@ public class Variables {
                 cpu = /*? if <26.4-* {*//*new SystemInfo()*//*?} else {*/SystemInfoFactory.create()/*?}*/.getHardware().getProcessor();
             }
             if (gpu == null) {
-                gpu = RenderSystem.getDevice().getDeviceInfo();
+                gpu = RenderSystem.getDevice()/*? if >26.2-* {*/.getDeviceInfo()/*?}*/;
             }
         }
 
@@ -618,14 +621,14 @@ public class Variables {
         register("cpu.cores", () -> cpu.getPhysicalProcessorCount());
         register("cpu.threads", () -> cpu.getLogicalProcessorCount());
 
-        register("gpu.name", () -> gpu.name());
-        register("gpu.vendor", () -> gpu.vendorName().toLowerCase());
-        register("gpu.vendor.cap", () -> gpu.vendorName().substring(0, 1).toUpperCase() + gpu.vendorName().substring(1).toLowerCase());
-        register("gpu.vendor.caps", () -> gpu.vendorName().toUpperCase());
-        register("gpu.type", () -> gpu.type() == DeviceType.OTHER ? null : gpu.type().name().toLowerCase());
-        register("gpu.type.cap", () -> gpu.type() == DeviceType.OTHER ? null : cap(gpu.type().name().toLowerCase()));
-        register("gpu.type.short", () -> gpu.type() == DeviceType.OTHER ? null : gpu.type() == DeviceType.CPU ? "software" : (gpu.type().name().isEmpty() ? "" : gpu.type().name().substring(0, 1).toLowerCase()) + "GPU");
-        register("gpu.type.short.cap", () -> gpu.type() == DeviceType.OTHER ? null : gpu.type() == DeviceType.CPU ? "Software" : (gpu.type().name().isEmpty() ? "" : gpu.type().name().substring(0, 1).toUpperCase()) + "GPU");
+        /*? if >26.2-* {*/register("gpu.name", () -> gpu.name());/*?}*/
+        register("gpu.vendor", () -> gpu./*? if <26.2-* {*//*getVendor*//*?} else {*/vendorName/*?}*/().toLowerCase());
+        register("gpu.vendor.cap", () -> gpu./*? if <26.2-* {*//*getVendor*//*?} else {*/vendorName/*?}*/().substring(0, 1).toUpperCase() + gpu./*? if <26.2-* {*//*getVendor*//*?} else {*/vendorName/*?}*/().substring(1).toLowerCase());
+        register("gpu.vendor.caps", () -> gpu./*? if <26.2-* {*//*getVendor*//*?} else {*/vendorName/*?}*/().toUpperCase());
+        /*? if >26.2-* {*/register("gpu.type", () -> gpu.type() == DeviceType.OTHER ? null : gpu.type().name().toLowerCase());/*?}*/
+        /*? if >26.2-* {*/register("gpu.type.cap", () -> gpu.type() == DeviceType.OTHER ? null : cap(gpu.type().name().toLowerCase()));/*?}*/
+        /*? if >26.2-* {*/register("gpu.type.short", () -> gpu.type() == DeviceType.OTHER ? null : gpu.type() == DeviceType.CPU ? "software" : (gpu.type().name().isEmpty() ? "" : gpu.type().name().substring(0, 1).toLowerCase()) + "GPU");/*?}*/
+        /*? if >26.2-* {*/register("gpu.type.short.cap", () -> gpu.type() == DeviceType.OTHER ? null : gpu.type() == DeviceType.CPU ? "Software" : (gpu.type().name().isEmpty() ? "" : gpu.type().name().substring(0, 1).toUpperCase()) + "GPU");/*?}*/
         register("gpu.usage.%", () ->  Math.min(100, minecraft.getGpuUtilization()));
 
         register("sounds.buffers", () -> soundCacheCounter.totalCount());
@@ -649,9 +652,9 @@ public class Variables {
         register("fps", () -> minecraft.getFps());
         register("fps.max", () -> {
             int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
-            GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);
-            if (presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED) {
-                VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
+            /*? if >26.2-* {*/GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);/*?}*/
+            if (/*? if <26.2-* {*//*minecraft.options.enableVsync().get()*//*?} else {*/presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED/*?}*/) {
+                VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor()./^? if <26.2-* {^//^getCurrentMode^//^?} else {^/currentMode/^?}^/()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
                 int maxVSyncFps = activeMode == null ? 0 : /*? if >26.3-* {*/(int)/*?}*/ activeMode.getRefreshRate();
                 if (maxVSyncFps < framerateLimit || framerateLimit == 260) {
                     return maxVSyncFps;
@@ -661,9 +664,9 @@ public class Variables {
         });
         register("fps.max.named", () -> {
             int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
-            GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);
-            if (presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED) {
-                VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
+            /*? if >26.2-* {*/GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);/*?}*/
+            if (/*? if <26.2-* {*//*minecraft.options.enableVsync().get()*//*?} else {*/presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED/*?}*/) {
+                VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor()./^? if <26.2-* {^//^getCurrentMode^//^?} else {^/currentMode/^?}^/()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
                 int maxVSyncFps = activeMode == null ? 0 : /*? if >26.3-* {*/(int)/*?}*/ activeMode.getRefreshRate();
                 if (maxVSyncFps < framerateLimit || framerateLimit == 260) {
                     return maxVSyncFps;
@@ -673,9 +676,9 @@ public class Variables {
         });
         register("fps.max.optional", () -> {
             int framerateLimit = minecraft.getFramerateLimitTracker().getFramerateLimit();
-            GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);
-            if (presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED) {
-                VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
+            /*? if >26.2-* {*/GpuSurface.PresentMode presentationMode = minecraft.windowSurface().currentConfiguration().map(GpuSurface.Configuration::presentMode).orElse(null);/*?}*/
+            if (/*? if <26.2-* {*//*minecraft.options.enableVsync().get()*//*?} else {*/presentationMode == GpuSurface.PresentMode.FIFO || presentationMode == GpuSurface.PresentMode.FIFO_RELAXED/*?}*/) {
+                VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor()./^? if <26.2-* {^//^getCurrentMode^//^?} else {^/currentMode/^?}^/()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
                 int maxVSyncFps = activeMode == null ? 0 : /*? if >26.3-* {*/(int)/*?}*/ activeMode.getRefreshRate();
                 if (maxVSyncFps < framerateLimit || framerateLimit == 260) {
                     return maxVSyncFps;
@@ -696,7 +699,7 @@ public class Variables {
             return maxFps == 260 ? null : maxFps;
         });
         register("fps.screen", () -> {
-            VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor().currentMode()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
+            VideoMode activeMode = /*? if <26.3-* {*//*minecraft.getWindow().findBestMonitor() == null ? null : minecraft.getWindow().findBestMonitor()./^? if <26.2-* {^//^getCurrentMode^//^?} else {^/currentMode/^?}^/()*//*?} else {*/minecraft.getWindow().getActiveVideoMode()/*?}*/;
             return activeMode == null ? 0 : activeMode.getRefreshRate();
         });
 
@@ -719,21 +722,21 @@ public class Variables {
         register("run-status.optional.cap", () -> level == null ? null : level.tickRateManager().isFrozen() ? level.tickRateManager().isSteppingForward() ? "Stepping" : "Frozen" : minecraft.getSingleplayerServer() != null && minecraft.getSingleplayerServer().tickRateManager().isSprinting() ? "Sprinting" : null);
         register("run-status.optional.long", () -> level == null ? null : level.tickRateManager().isFrozen() ? level.tickRateManager().isSteppingForward() ? "frozen - stepping" : "frozen" : minecraft.getSingleplayerServer() != null && minecraft.getSingleplayerServer().tickRateManager().isSprinting() ? "sprinting" : null);
 
-        register("rendering.distance", () -> entity == null ? null : (int) minecraft.levelExtractor.lastViewDistance());
+        register("rendering.distance", () -> entity == null ? null : (int) minecraft./*? if <26.2-* {*//*levelRenderer.getLastViewDistance()*//*?} else {*/levelExtractor.lastViewDistance()/*?}*/);
 
-        register("rendering.backend", () -> gpu.backendName());
-        register("rendering.driver", () -> gpu.driverInfo().lines().findFirst().orElse(""));
+        register("rendering.backend", () -> gpu./*? if <26.2-* {*//*getBackendName*//*?} else {*/backendName/*?}*/());
+        /*? if >26.2-* {*/register("rendering.driver", () -> gpu.driverInfo().lines().findFirst().orElse(""));/*?}*/
         /*? if >26.4-* {*/register("rendering.dxgi", () -> Util.getPlatform() != Util.OS.WINDOWS ? null : minecraft.windowSurface().isDXGI() ? "on" : "off");/*?}*/
         /*? if >26.4-* {*/register("rendering.dxgi.cap", () -> Util.getPlatform() != Util.OS.WINDOWS ? null : minecraft.windowSurface().isDXGI() ? "on" : "Off");/*?}*/
 
-        register("rendering.presentation-mode", ColoredText::dim, () -> minecraft.windowSurface().currentConfiguration().map(configuration -> configuration.presentMode().name().toLowerCase().replace("_", " ")).orElse(null));
-        register("rendering.presentation-mode.cap", ColoredText::dim, () -> minecraft.windowSurface().currentConfiguration().map(configuration -> cap(configuration.presentMode().name().toLowerCase().replace("_", " ").replace("fifo", "FIFO"))).orElse(null));
+        register("rendering.presentation-mode", ColoredText::dim, () -> minecraft./*? if <26.2-* {*//*options.enableVsync().get() ? "vsync" : "immediate"*//*?} else {*/windowSurface().currentConfiguration().map(configuration -> configuration.presentMode().name().toLowerCase().replace("_", " ")).orElse(null)/*?}*/);
+        register("rendering.presentation-mode.cap", ColoredText::dim, () -> minecraft./*? if <26.2-* {*//*options.enableVsync().get() ? "VSync" : "Immediate"*//*?} else {*/windowSurface().currentConfiguration().map(configuration -> cap(configuration.presentMode().name().toLowerCase().replace("_", " ").replace("fifo", "FIFO"))).orElse(null)/*?}*/);
 
-        register("rendering.chunks.rendered", () -> entity == null ? null : minecraft.levelExtractor.countRenderedSections());
-        register("rendering.chunks.total", () -> entity == null || minecraft.levelRenderer.viewArea() == null ? null : minecraft.levelRenderer.viewArea().size());
-        register("rendering.chunks.queued", () -> entity == null || minecraft.levelRenderer.sectionRenderDispatcher() == null ? null : minecraft.levelRenderer.sectionRenderDispatcher().getCompileQueueSize());
-        register("rendering.buffers.available", () -> entity == null || minecraft.levelRenderer.sectionRenderDispatcher() == null ? null : minecraft.levelRenderer.sectionRenderDispatcher().getFreeBufferCount());
-        register("rendering.entities.rendered", () -> minecraft.level == null || minecraft.levelExtractor == null ? null : minecraft.levelExtractor./*? if < 26.4-* {*//*levelRenderState.lastEntityRenderStateCount*//*?} else {*/getRenderedEntityCount()/*?}*/);
+        register("rendering.chunks.rendered", () -> entity == null ? null : minecraft./*? if <26.2-* {*//*levelRenderer*//*?} else {*/levelExtractor/*?}*/.countRenderedSections());
+        register("rendering.chunks.total", () -> entity == null || minecraft.levelRenderer.viewArea == null ? null : minecraft.levelRenderer.viewArea./*? if <26.2-* {*//*sections.length*//*?} else {*/size()/*?}*/);
+        register("rendering.chunks.queued", () -> entity == null || minecraft.levelRenderer./*? if <26.2-* {*//*getSectionRenderDispatcher*//*?} else {*/sectionRenderDispatcher/*?}*/() == null ? null : minecraft.levelRenderer./*? if <26.2-* {*//*getSectionRenderDispatcher*//*?} else {*/sectionRenderDispatcher/*?}*/().getCompileQueueSize());
+        register("rendering.buffers.available", () -> entity == null || minecraft.levelRenderer./*? if <26.2-* {*//*getSectionRenderDispatcher*//*?} else {*/sectionRenderDispatcher/*?}*/() == null ? null : minecraft.levelRenderer./*? if <26.2-* {*//*getSectionRenderDispatcher*//*?} else {*/sectionRenderDispatcher/*?}*/().getFreeBufferCount());
+        register("rendering.entities.rendered", () -> minecraft.level == null || minecraft.levelRenderer == null ? null : minecraft.levelRenderer.levelRenderState.lastEntityRenderStateCount);
         register("rendering.entities.total", () -> minecraft.level == null ? null : minecraft.level.getEntityCount());
 
         register("rendering.culling", () -> minecraft.smartCull ? "on" : "off");
