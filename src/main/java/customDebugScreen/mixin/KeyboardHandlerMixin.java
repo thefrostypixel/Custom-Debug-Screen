@@ -34,6 +34,7 @@ public class KeyboardHandlerMixin {
             Visualizers.toggle("network");
         }
         else if (minecraft.options.keyDebugShowAdvancedTooltips.matches(event)) {
+            Visualizers.toggle("advancedTooltips");
             this.debugFeedbackTranslated(Visualizers.toggle("advancedTooltips") ? "debug.advanced_tooltips.on" : "debug.advanced_tooltips.off");
         }
         else {
