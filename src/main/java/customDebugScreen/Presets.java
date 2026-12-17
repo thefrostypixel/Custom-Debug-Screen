@@ -44,7 +44,7 @@ public class Presets {
             Config.alignment = Config.Alignment.Grouped;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Grouped;
-            Config.coloredLines = true;
+            Config.color = Config.Color.Nothing;
             Config.redistribution = Config.Redistribution.WhenOverflowing;
             Config.titles = true;
             Config.coloredBooleans = false;
@@ -68,7 +68,7 @@ public class Presets {
             Config.alignment = Config.Alignment.Grouped;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = true;
+            Config.color = Config.Color.Line;
             Config.redistribution = Config.Redistribution.WhenOverflowing;
             Config.titles = true;
             Config.coloredBooleans = true;
@@ -94,7 +94,7 @@ public class Presets {
             Config.alignment = Config.Alignment.Grouped;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = true;
+            Config.color = Config.Color.Line;
             Config.redistribution = Config.Redistribution.WhenOverflowing;
             Config.titles = true;
             Config.coloredBooleans = true;
@@ -118,7 +118,7 @@ public class Presets {
             Config.alignment = Config.Alignment.Individual;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = false;
+            Config.color = Config.Color.Nothing;
             Config.redistribution = Config.Redistribution.Never;
             Config.titles = false;
             Config.coloredBooleans = true;
@@ -144,7 +144,7 @@ public class Presets {
             Config.alignment = Config.Alignment.Individual;
             Config.groupedBackgrounds = Config.GroupedBackgrounds.Grouped;
             Config.individualBackgrounds = Config.IndividualBackgrounds.Individual;
-            Config.coloredLines = false;
+            Config.color = Config.Color.Nothing;
             Config.redistribution = Config.Redistribution.Never;
             Config.titles = false;
             Config.coloredBooleans = true;

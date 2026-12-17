@@ -34,6 +34,12 @@ public class DebugGroup {
         this.color = color;
         return this;
     }
+    public int titleColor() {
+        return Config.color != Config.Color.Title && Config.color != Config.Color.Text || color == 0 ? 0xFFFFFFFF : color;
+    }
+    public int textColor() {
+        return Config.color != Config.Color.Text || color == 0 ? 0xFFFFFFFF : color;
+    }
 
     public boolean pinned = false;
     public DebugGroup pinned(boolean pinned) {
@@ -193,18 +199,18 @@ public class DebugGroup {
         List<Baked> baked = new ArrayList<>();
         for (Entry content : entries) {
             if (content instanceof Entry.Plain plain) {
-                List<Component> text = plain.text.lines();
+                List<Component> text = plain.text.lines(textColor());
                 if (!text.isEmpty()) {
                     baked.add(new Baked.Plain(text));
                 }
             } else if (content instanceof Entry.Named named) {
-                List<Component> value = named.value.lines();
+                List<Component> value = named.value.lines(textColor());
                 if (!value.isEmpty()) {
                     baked.add(new Baked.Named(named.name, value));
                 }
             } else if (content instanceof Entry.Generator generator) {
                 if (Generators.exists(generator.generator)) {
-                    baked.addAll(Generators.bake(generator.generator));
+                    baked.addAll(Generators.bake(generator.generator, textColor()));
                 }
             } else if (content instanceof Entry.Renderer renderer) {
                 if (Renderers.exists(renderer.renderer)) {

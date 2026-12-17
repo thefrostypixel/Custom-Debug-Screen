@@ -30,8 +30,12 @@
     "customDebugScreen.titles": "Titles",
     "customDebugScreen.titles.description": "Display titles above groups.",
 
-    "customDebugScreen.coloredLines": "Colored lines",
-    "customDebugScreen.coloredLines.description": "Display colored lines next to groups.",
+    "customDebugScreen.color": "Color",
+    "customDebugScreen.color.description": "Where to display the color of a group.\n- Nothing: Don't show colors.\n- Line: Display colored lines next to groups.\n- Title: Color the titles of groups.\n- Text: Color all text of groups.",
+    "customDebugScreen.color.nothing": "Nothing",
+    "customDebugScreen.color.line": "Line",
+    "customDebugScreen.color.title": "Title",
+    "customDebugScreen.color.text": "Text",
 
     "customDebugScreen.coloredBooleans": "Colored booleans",
     "customDebugScreen.coloredBooleans.description": "Color true green and false red or both white.",

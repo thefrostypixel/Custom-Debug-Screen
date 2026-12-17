@@ -88,18 +88,18 @@ public class DynamicText {
     }
 
      private final List<Object> parsed = new ArrayList<>();
-    public List<Component> lines() {
+    public List<Component> lines(int color) {
         List<Component> lines = new ArrayList<>();
-        addItems(lines, parsed);
+        addItems(lines, parsed, color);
         return lines;
     }
-    private static void addItems(List<Component> lines, List<Object> parsed) {
+    private static void addItems(List<Component> lines, List<Object> parsed, int color) {
         List<Component> components = new ArrayList<>();
         for (Object item : parsed) {
             if (item instanceof List<?>) {
-                addItems(components, (List<Object>) item);
+                addItems(components, (List<Object>) item, color);
             } else {
-                ColoredText text = item instanceof Variable(String key, Function<Number, String> numberFormatter) ? Variables.resolve(key, numberFormatter) : ColoredText.dim((String) item);
+                ColoredText text = item instanceof Variable(String key, Function<Number, String> numberFormatter) ? Variables.resolve(key, numberFormatter, color) : ColoredText.dim(color, (String) item);
                 if (text == null) {
                     return;
                 }

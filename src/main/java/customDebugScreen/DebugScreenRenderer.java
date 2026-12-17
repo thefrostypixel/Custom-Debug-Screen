@@ -156,7 +156,7 @@ public class DebugScreenRenderer {
 
             boolean isLeft = side == DebugGroup.Side.Left;
 
-            if (Config.coloredLines) {
+            if (Config.color == Config.Color.Line) {
                 int x = isLeft ? 0 : scaledScreenWidth - 1;
                 graphics.fill(x, y, x + 1, y + height, group.color);
             }
@@ -170,7 +170,7 @@ public class DebugScreenRenderer {
                     int x = isLeft ? left : right - titleWidth - 5;
                     graphics.fill(x, y, x + titleWidth + 5, y + font.lineHeight, titleBackground);
                 }
-                graphics.text(font, group.title, groupedAlignment || isLeft ? left + 3 : right - titleWidth - 2, y + 1, 0xFFFFFFFF, noBackground);
+                graphics.text(font, group.title, groupedAlignment || isLeft ? left + 3 : right - titleWidth - 2, y + 1, group.titleColor(), noBackground);
                 y += font.lineHeight;
             }
 
@@ -185,14 +185,14 @@ public class DebugScreenRenderer {
                             int x = isLeft ? left : right - plainWidths[i][j];
                             graphics.fill(x, y, x + plainWidths[i][j], y + font.lineHeight, contentBackground);
                         }
-                        graphics.text(font, plain.text.get(j), groupedAlignment || isLeft ? left + 1 : right - plainWidths[i][j] + 1, y + 1, 0xFFD0D0D0, noBackground);
+                        graphics.text(font, plain.text.get(j), groupedAlignment || isLeft ? left + 1 : right - plainWidths[i][j] + 1, y + 1, group.textColor(), noBackground);
                         y += font.lineHeight;
                     }
                 } else if (contents.get(i) instanceof DebugGroup.Baked.Named named) {
                     if (groupedAlignment) {
-                        graphics.text(font, named.name + ":", left + namedNamesWidth - namedNameWidths[i] + 1, y + 1, 0xFFD0D0D0, noBackground);
+                        graphics.text(font, named.name + ":", left + namedNamesWidth - namedNameWidths[i] + 1, y + 1, group.textColor(), noBackground);
                         for (int j = 0; j < named.value.size(); j++) {
-                            graphics.text(font, named.value.get(j), left + namedNamesWidth + namedGap + 1, y + 1, 0xFFD0D0D0, noBackground);
+                            graphics.text(font, named.value.get(j), left + namedNamesWidth + namedGap + 1, y + 1, group.textColor(), noBackground);
                             y += font.lineHeight;
                         }
                     } else {
@@ -204,7 +204,7 @@ public class DebugScreenRenderer {
                                 graphics.fill(x, y, right, y + font.lineHeight, contentBackground);
                             }
                         }
-                        graphics.text(font, named.name + ":", x + 1, y + 1, 0xFFD0D0D0, noBackground);
+                        graphics.text(font, named.name + ":", x + 1, y + 1, group.textColor(), noBackground);
                         x += namedNameWidths[i] + namedGap;
                         for (int j = 0; j < named.value.size(); j++) {
                             if (j > 0 && individualBackground) {
@@ -214,7 +214,7 @@ public class DebugScreenRenderer {
                                     graphics.fill(x, y, right, y + font.lineHeight, contentBackground);
                                 }
                             }
-                            graphics.text(font, named.value.get(j), x + 1, y + 1, 0xFFD0D0D0, noBackground);
+                            graphics.text(font, named.value.get(j), x + 1, y + 1, group.textColor(), noBackground);
                             y += font.lineHeight;
                         }
                     }

@@ -46,6 +46,7 @@ import java.lang.management.MemoryMXBean;
 import java.lang.management.MemoryUsage;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.Supplier;
 /*? if >26.3-* {*/import java.util.stream.Collectors;/*?}*/
@@ -200,10 +201,10 @@ public class Variables {
     }
 
     public static final List<String> variables = new ArrayList<>();
-    private static final Map<String, Function<String, ColoredText>> wrappers = new HashMap<>();
+    private static final Map<String, BiFunction<Integer, String, ColoredText>> wrappers = new HashMap<>();
     private static final Map<String, Supplier<?>> suppliers = new HashMap<>();
 
-    public static void register(String variable, Function<String, ColoredText> wrapper, Supplier<?> supplier) {
+    public static void register(String variable, BiFunction<Integer, String, ColoredText> wrapper, Supplier<?> supplier) {
         variables.add(variable);
         wrappers.put(variable, wrapper);
         suppliers.put(variable, supplier);
@@ -212,11 +213,11 @@ public class Variables {
         register(variable, ColoredText::bright, supplier);
     }
 
-    public static ColoredText resolve(String key, Function<Number, String> numberFormatter) {
+    public static ColoredText resolve(String key, Function<Number, String> numberFormatter, int color) {
         try (Zone zone = Profiler.get().zone("resolve")) {
             try (Zone zone2 = Profiler.get().zone(key)) {
                 Object obj = suppliers.get(key).get();
-                return obj == null ? null : wrappers.get(key).apply(obj instanceof String string ? string : numberFormatter.apply((Number) obj));
+                return obj == null ? null : wrappers.get(key).apply(color, obj instanceof String string ? string : numberFormatter.apply((Number) obj));
             }
         } catch (Throwable error) {}
         return ColoredText.error("{" + key + "}");

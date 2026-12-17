@@ -33,7 +33,11 @@ public class Config {
 
     public static boolean titles;
 
-    public static boolean coloredLines;
+    @TranslationPath("customDebugScreen.color")
+    public enum Color {
+        Nothing, Line, Title, Text
+    }
+    public static Color color;
 
     public static boolean coloredBooleans;
 

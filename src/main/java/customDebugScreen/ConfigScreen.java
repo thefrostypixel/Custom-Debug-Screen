@@ -16,6 +16,7 @@ public class ConfigScreen extends TabbedOptionListScreen {
     public CycleButtonWidget<Config.GroupedBackgrounds> groupedBackgroundsButton;
     public LabeledOption individualBackgrounds;
     public CycleButtonWidget<Config.IndividualBackgrounds> individualBackgroundsButton;
+    public CycleButtonWidget<Config.Color> colorButton;
 
     public Map<String, VisualizerOption> visualizerOptions = new HashMap<>();
 
@@ -70,15 +71,21 @@ public class ConfigScreen extends TabbedOptionListScreen {
             .translatableDescription("customDebugScreen.titles.description")
             .add(CycleButtonWidget
                 .ofSelected(Config.titles)
-                .onCycle(selected -> Config.titles = selected)
+                .onCycle(selected -> {
+                    Config.titles = selected;
+                    colorButton.options(Config.titles ? Config.Color.values() : new Config.Color[]{Config.Color.Nothing, Config.Color.Line, Config.Color.Text});
+                    if (!Config.titles && Config.color == Config.Color.Title) {
+                        colorButton.selected(Config.color = Config.Color.Line);
+                    }
+                })
             )
         );
         appearance.options.add(new LabeledOption()
-            .translatableLabel("customDebugScreen.coloredLines")
-            .translatableDescription("customDebugScreen.coloredLines.description")
-            .add(CycleButtonWidget
-                .ofSelected(Config.coloredLines)
-                .onCycle(selected -> Config.coloredLines = selected)
+            .translatableLabel("customDebugScreen.color")
+            .translatableDescription("customDebugScreen.color.description")
+            .add(colorButton = CycleButtonWidget
+                .ofSelected(Config.titles ? Config.Color.values() : new Config.Color[]{Config.Color.Nothing, Config.Color.Line, Config.Color.Text}, Config.color)
+                .onCycle(selected -> Config.color = selected)
             )
         );
         appearance.options.add(new LabeledOption()
