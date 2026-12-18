@@ -27,9 +27,6 @@ public abstract class DebugScreenOverlayMixin {
     @Final @Shadow private BandwidthDebugChart bandwidthChart;
     @Final @Shadow private ProfilerPieChart profilerPieChart;
 
-    @Shadow public abstract boolean showFpsCharts();
-    @Shadow public abstract boolean showNetworkCharts();
-
     @Inject(method = "showProfilerChart", at = @At("HEAD"), cancellable = true) public void onShowProfilerChart(CallbackInfoReturnable<Boolean> cir) {
         cir.setReturnValue(Visualizers.visible("profiler"));
     }
@@ -78,7 +75,7 @@ public abstract class DebugScreenOverlayMixin {
         graphics.nextStratum();
         profilerPieChart.setBottomOffset(5);
 
-        if (showFpsCharts()) {
+        if (Visualizers.visible("fps")) {
             try (Zone zone = Profiler.get().zone("fpsChart")) {
                 fpsChart.extractRenderState(graphics, /*? if >26.3-* {*/0,/*?}*/ fpsChart.getWidth(screenWidth / 2), screenHeight);
                 if (tickTimeLogger.size() > 0) {
@@ -89,7 +86,7 @@ public abstract class DebugScreenOverlayMixin {
             }
         }
 
-        if (showNetworkCharts() && minecraft.getConnection() != null) {
+        if (Visualizers.visible("network") && minecraft.getConnection() != null) {
             try (Zone zone = Profiler.get().zone("networkChart")) {
                 if (!minecraft.isLocalServer()) {
                     bandwidthChart.extractRenderState(graphics, /*? if >26.3-* {*/0,/*?}*/ bandwidthChart.getWidth(screenWidth / 2), screenHeight);
