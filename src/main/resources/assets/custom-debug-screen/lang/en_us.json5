@@ -51,6 +51,30 @@
 
 
 
+    "customDebugScreen.visualizers": "Visualizers",
+
+    "customDebugScreen.visualizer.fps": "FPS",
+    "customDebugScreen.visualizer.network": "Network",
+    "customDebugScreen.visualizer.profiler": "Profiler pie chart",
+    "customDebugScreen.visualizer.advancedTooltips": "Advanced tooltips",
+    "customDebugScreen.visualizer.3DCrosshair": "3D crosshair",
+    "customDebugScreen.visualizer.hitboxes": "Hitboxes",
+    "customDebugScreen.visualizer.chunkBorders": "Chunk borders",
+    "customDebugScreen.visualizer.chunkSectionOctree": "Chunk section octree",
+    "customDebugScreen.visualizer.chunkSectionPaths": "Chunk section paths",
+    "customDebugScreen.visualizer.chunkSectionVisibility": "Chunk section visibility",
+    "customDebugScreen.visualizer.blockLightLevels": "Block light level",
+    "customDebugScreen.visualizer.serverChunks": "Server chunks",
+    "customDebugScreen.visualizer.collisionBoxes": "Collision boxes",
+    "customDebugScreen.visualizer.entitySupportingBlocks": "Entity supporting blocks",
+    "customDebugScreen.visualizer.heightmap": "Heightmap",
+    "customDebugScreen.visualizer.skyLightLevels": "Sky light levels",
+    "customDebugScreen.visualizer.skyLightSections": "Sky light sections",
+    "customDebugScreen.visualizer.solidFaces": "Solid faces",
+    "customDebugScreen.visualizer.waterLevels": "Water levels",
+
+
+
     "customDebugScreen.entries": "Entries",
 
     "customDebugScreen.side.left": "Left",
@@ -85,30 +109,6 @@
     "customDebugScreen.entry.renderer.chunkLoadStatus": "Chunk loading status",
     "customDebugScreen.entry.renderer.chunkRendering": "Rendered chunks",
     "customDebugScreen.entry.renderer.lightmap": "Lightmap",
-
-
-
-    "customDebugScreen.visualizers": "Visualizers",
-
-    "customDebugScreen.visualizer.fps": "FPS",
-    "customDebugScreen.visualizer.network": "Network",
-    "customDebugScreen.visualizer.profiler": "Profiler pie chart",
-    "customDebugScreen.visualizer.advancedTooltips": "Advanced tooltips",
-    "customDebugScreen.visualizer.3DCrosshair": "3D crosshair",
-    "customDebugScreen.visualizer.hitboxes": "Hitboxes",
-    "customDebugScreen.visualizer.chunkBorders": "Chunk borders",
-    "customDebugScreen.visualizer.chunkSectionOctree": "Chunk section octree",
-    "customDebugScreen.visualizer.chunkSectionPaths": "Chunk section paths",
-    "customDebugScreen.visualizer.chunkSectionVisibility": "Chunk section visibility",
-    "customDebugScreen.visualizer.blockLightLevels": "Block light level",
-    "customDebugScreen.visualizer.serverChunks": "Server chunks",
-    "customDebugScreen.visualizer.collisionBoxes": "Collision boxes",
-    "customDebugScreen.visualizer.entitySupportingBlocks": "Entity supporting blocks",
-    "customDebugScreen.visualizer.heightmap": "Heightmap",
-    "customDebugScreen.visualizer.skyLightLevels": "Sky light levels",
-    "customDebugScreen.visualizer.skyLightSections": "Sky light sections",
-    "customDebugScreen.visualizer.solidFaces": "Solid faces",
-    "customDebugScreen.visualizer.waterLevels": "Water levels",
 
 
 

@@ -113,16 +113,16 @@ public class ConfigScreen extends TabbedOptionListScreen {
             )
         );
 
-        Tab entries = trailingTab().translatableLabel("customDebugScreen.entries");
-        entries.options.add(new DebugSideOptions(DebugGroup.Side.Left).sideGroup);
-        entries.options.add(new DebugSideOptions(DebugGroup.Side.Right).sideGroup);
-        updateMoveButtons();
-
         Tab visualizers = trailingTab().translatableLabel("customDebugScreen.visualizers");
         for (String visualizer : Visualizers.visualizers) {
             visualizerOptions.put(visualizer, new VisualizerOption(visualizer));
             visualizers.options.add(visualizerOptions.get(visualizer).option);
         }
+
+        Tab entries = trailingTab().translatableLabel("customDebugScreen.entries");
+        entries.options.add(new DebugSideOptions(DebugGroup.Side.Left).sideGroup);
+        entries.options.add(new DebugSideOptions(DebugGroup.Side.Right).sideGroup);
+        updateMoveButtons();
 
         Tab documentation = trailingTab().translatableLabel("customDebugScreen.documentation");
         documentation.options.add(new LabeledOption().translatableLabel("customDebugScreen.documentation.variables"));
@@ -149,6 +149,31 @@ public class ConfigScreen extends TabbedOptionListScreen {
             visualizer.getValue().always.enabled(Visualizers.get(visualizer.getKey()) != Visualizers.Visibility.Always);
         }
         init();
+    }
+
+    public class VisualizerOption {
+        public VisualizerOption(String visualizer) {
+            this.visualizer = visualizer;
+            off = new ButtonWidget().literalLabel("Off").onPress(() -> {
+                Visualizers.set(visualizer, Visualizers.Visibility.Off);
+                update();
+            });
+            inOverlay = new ButtonWidget().literalLabel("In Overlay").onPress(() -> {
+                Visualizers.set(visualizer, Visualizers.Visibility.InOverlay);
+                update();
+            });
+            always = new ButtonWidget().literalLabel("Always").onPress(() -> {
+                Visualizers.set(visualizer, Visualizers.Visibility.Always);
+                update();
+            });
+            option = new LabeledOption().translatableLabel("customDebugScreen.visualizer." + visualizer).add(off).add(inOverlay).add(always);
+        }
+
+        public final String visualizer;
+        public final ButtonWidget off;
+        public final ButtonWidget inOverlay;
+        public final ButtonWidget always;
+        public final LabeledOption option;
     }
 
     @TranslationPath("customDebugScreen.entry")
@@ -407,30 +432,5 @@ public class ConfigScreen extends TabbedOptionListScreen {
                 }
             }
         }
-    }
-
-    public class VisualizerOption {
-        public VisualizerOption(String visualizer) {
-            this.visualizer = visualizer;
-            off = new ButtonWidget().literalLabel("Off").onPress(() -> {
-                Visualizers.set(visualizer, Visualizers.Visibility.Off);
-                update();
-            });
-            inOverlay = new ButtonWidget().literalLabel("In Overlay").onPress(() -> {
-                Visualizers.set(visualizer, Visualizers.Visibility.InOverlay);
-                update();
-            });
-            always = new ButtonWidget().literalLabel("Always").onPress(() -> {
-                Visualizers.set(visualizer, Visualizers.Visibility.Always);
-                update();
-            });
-            option = new LabeledOption().translatableLabel("customDebugScreen.visualizer." + visualizer).add(off).add(inOverlay).add(always);
-        }
-
-        public final String visualizer;
-        public final ButtonWidget off;
-        public final ButtonWidget inOverlay;
-        public final ButtonWidget always;
-        public final LabeledOption option;
     }
 }

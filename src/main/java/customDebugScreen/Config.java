@@ -55,8 +55,10 @@ public class Config {
     }
     public static Messages messages;
 
-    public static List<DebugGroup> left;
-    public static List<DebugGroup> right;
 
     public static Map<String, Visualizers.Visibility> visualizers = new HashMap<>();
+
+
+    public static List<DebugGroup> left;
+    public static List<DebugGroup> right;
 }
