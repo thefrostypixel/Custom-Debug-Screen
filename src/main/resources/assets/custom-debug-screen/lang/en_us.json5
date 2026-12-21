@@ -91,7 +91,7 @@
     "customDebugScreen.visualizers": "Visualizers",
 
     "customDebugScreen.visualizer.fps": "FPS",
-    "customDebugScreen.visualizer.network": "Notwork",
+    "customDebugScreen.visualizer.network": "Network",
     "customDebugScreen.visualizer.profiler": "Profiler pie chart",
     "customDebugScreen.visualizer.advancedTooltips": "Advanced tooltips",
     "customDebugScreen.visualizer.3DCrosshair": "3D crosshair",
